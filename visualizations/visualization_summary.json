@@ -1,0 +1,9 @@
+{
+  "visualizations_generated": "2025-08-31T17:01:56.325847",
+  "total_charts": 2,
+  "output_directory": "/Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRFHMVGg/visualizations",
+  "charts": {
+    "rpn_features": "visualizations/rpn_features.html",
+    "dominance_features": "visualizations/dominance_features.html"
+  }
+}

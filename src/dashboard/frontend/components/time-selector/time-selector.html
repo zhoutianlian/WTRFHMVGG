@@ -1,0 +1,572 @@
+<!-- 
+Time Selector Bar Component
+==========================
+
+Interactive time range selector with slider and preset buttons.
+Default shows all data, with smooth transitions and real-time updates.
+-->
+
+<div class="time-selector-container">
+  <!-- Time Range Controls Header -->
+  <div class="time-selector-header">
+    <h3 class="time-selector-title">
+      <span class="time-icon">🕒</span>
+      Time Range
+    </h3>
+    <div class="time-display">
+      <span id="startDate" class="time-display-start">All Data</span>
+      <span class="time-display-separator">→</span>
+      <span id="endDate" class="time-display-end">Now</span>
+    </div>
+  </div>
+
+  <!-- Main Time Selector Bar -->
+  <div class="time-selector-bar">
+    <!-- Continuous Range Slider -->
+    <div class="time-slider-container">
+      <div class="time-slider-track">
+        <div class="time-slider-fill" id="timeSliderFill"></div>
+        <input 
+          type="range" 
+          id="timeRangeSlider" 
+          class="time-slider" 
+          min="0" 
+          max="100" 
+          value="100" 
+          step="1"
+          data-tooltip="Drag to select time range"
+        >
+        <div class="time-slider-thumb" id="timeSliderThumb"></div>
+      </div>
+      
+      <!-- Time Scale Labels -->
+      <div class="time-scale-labels">
+        <span class="scale-label scale-start">Start</span>
+        <span class="scale-label scale-25">75%</span>
+        <span class="scale-label scale-50">50%</span>
+        <span class="scale-label scale-75">25%</span>
+        <span class="scale-label scale-end">Now</span>
+      </div>
+    </div>
+
+    <!-- Preset Time Range Buttons -->
+    <div class="time-presets">
+      <button class="time-preset-btn" data-range="1h" data-tooltip="Last 1 Hour">
+        <span class="preset-icon">🕐</span>
+        <span class="preset-label">1H</span>
+      </button>
+      <button class="time-preset-btn" data-range="4h" data-tooltip="Last 4 Hours">
+        <span class="preset-icon">🕓</span>
+        <span class="preset-label">4H</span>
+      </button>
+      <button class="time-preset-btn" data-range="1d" data-tooltip="Last 24 Hours">
+        <span class="preset-icon">📅</span>
+        <span class="preset-label">1D</span>
+      </button>
+      <button class="time-preset-btn" data-range="1w" data-tooltip="Last Week">
+        <span class="preset-icon">📊</span>
+        <span class="preset-label">1W</span>
+      </button>
+      <button class="time-preset-btn" data-range="1m" data-tooltip="Last Month">
+        <span class="preset-icon">📈</span>
+        <span class="preset-label">1M</span>
+      </button>
+      <button class="time-preset-btn" data-range="3m" data-tooltip="Last 3 Months">
+        <span class="preset-icon">📉</span>
+        <span class="preset-label">3M</span>
+      </button>
+      <button class="time-preset-btn" data-range="1y" data-tooltip="Last Year">
+        <span class="preset-icon">📆</span>
+        <span class="preset-label">1Y</span>
+      </button>
+      <button class="time-preset-btn active" data-range="all" data-tooltip="All Available Data">
+        <span class="preset-icon">🌐</span>
+        <span class="preset-label">ALL</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Time Range Details & Controls -->
+  <div class="time-selector-details">
+    <!-- Selected Range Info -->
+    <div class="selected-range-info">
+      <div class="range-info-item">
+        <span class="range-info-label">Duration:</span>
+        <span id="selectedDuration" class="range-info-value">All Time</span>
+      </div>
+      <div class="range-info-item">
+        <span class="range-info-label">Data Points:</span>
+        <span id="dataPointCount" class="range-info-value">-</span>
+      </div>
+      <div class="range-info-item">
+        <span class="range-info-label">Resolution:</span>
+        <span id="dataResolution" class="range-info-value">Auto</span>
+      </div>
+    </div>
+
+    <!-- Advanced Controls -->
+    <div class="time-selector-actions">
+      <button class="time-action-btn" id="customRangeBtn" data-tooltip="Set Custom Date Range">
+        <span class="action-icon">📝</span>
+        <span class="action-label">Custom</span>
+      </button>
+      <button class="time-action-btn" id="resetRangeBtn" data-tooltip="Reset to All Data">
+        <span class="action-icon">🔄</span>
+        <span class="action-label">Reset</span>
+      </button>
+      <button class="time-action-btn" id="bookmarkRangeBtn" data-tooltip="Bookmark Current Range">
+        <span class="action-icon">🔖</span>
+        <span class="action-label">Save</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Date Range Modal (Hidden by default) -->
+  <div class="custom-date-modal" id="customDateModal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Select Custom Date Range</h4>
+        <button class="modal-close" id="closeCustomModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="date-input-group">
+          <div class="date-input-field">
+            <label for="customStartDate">Start Date:</label>
+            <input type="datetime-local" id="customStartDate" class="form-control">
+          </div>
+          <div class="date-input-field">
+            <label for="customEndDate">End Date:</label>
+            <input type="datetime-local" id="customEndDate" class="form-control">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="cancelCustomRange">Cancel</button>
+          <button class="btn btn-primary" id="applyCustomRange">Apply Range</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div class="time-selector-loading" id="timeSelectorLoading" style="display: none;">
+    <div class="loading-spinner"></div>
+    <span class="loading-text">Updating charts...</span>
+  </div>
+</div>
+
+<!-- Time Selector Styles -->
+<style>
+.time-selector-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-md);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.time-selector-container:hover {
+  border-color: var(--primary-orange);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--primary-orange-alpha);
+}
+
+/* Header */
+.time-selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.time-selector-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.time-icon {
+  font-size: var(--text-xl);
+}
+
+.time-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.time-display-separator {
+  color: var(--primary-orange);
+  font-weight: var(--font-bold);
+}
+
+/* Main Slider Bar */
+.time-selector-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.time-slider-container {
+  position: relative;
+  width: 100%;
+}
+
+.time-slider-track {
+  position: relative;
+  height: 8px;
+  background: var(--surface-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.time-slider-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-orange-light), var(--primary-orange));
+  border-radius: var(--radius-full);
+  width: 100%;
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+.time-slider {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--primary-orange);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: var(--shadow-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.time-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lg), 0 0 0 4px var(--primary-orange-alpha);
+}
+
+.time-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.time-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--primary-orange);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: var(--shadow-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+/* Scale Labels */
+.time-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  padding: 0 var(--space-2);
+}
+
+.scale-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--font-medium);
+}
+
+/* Preset Buttons */
+.time-presets {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.time-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--surface-primary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  min-width: 60px;
+}
+
+.time-preset-btn:hover {
+  background: var(--surface-secondary);
+  border-color: var(--primary-orange);
+  transform: translateY(-2px);
+}
+
+.time-preset-btn.active {
+  background: var(--primary-orange);
+  border-color: var(--primary-orange);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.preset-icon {
+  font-size: var(--text-lg);
+}
+
+.preset-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Details Section */
+.time-selector-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--surface-border);
+}
+
+.selected-range-info {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.range-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.range-info-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.range-info-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+}
+
+/* Action Buttons */
+.time-selector-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.time-action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.time-action-btn:hover {
+  background: var(--surface-primary);
+  border-color: var(--primary-orange);
+  color: var(--text-primary);
+}
+
+.action-icon {
+  font-size: var(--text-sm);
+}
+
+/* Custom Date Modal */
+.custom-date-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  width: 90%;
+  max-width: 500px;
+  z-index: 1001;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.modal-header h4 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: var(--text-2xl);
+  color: var(--text-secondary);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: var(--space-6);
+}
+
+.date-input-group {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.date-input-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.date-input-field label {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: var(--font-medium);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: end;
+  gap: var(--space-3);
+}
+
+/* Loading State */
+.time-selector-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(2px);
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--surface-border);
+  border-top: 2px solid var(--primary-orange);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .time-selector-details {
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+  
+  .selected-range-info {
+    justify-content: space-between;
+  }
+  
+  .time-selector-actions {
+    justify-content: center;
+  }
+  
+  .date-input-group {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .time-presets {
+    justify-content: center;
+  }
+  
+  .time-preset-btn {
+    min-width: 50px;
+    padding: var(--space-2);
+  }
+  
+  .selected-range-info {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+</style>

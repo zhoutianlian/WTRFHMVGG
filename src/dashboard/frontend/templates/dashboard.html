@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC Quantitative Trading Dashboard</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../static/css/tech-finance-theme.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js@2.26.0/dist/plotly.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js"></script>
+    
+    <!-- Custom Icon Font (Optional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Dashboard Container -->
+    <div class="dashboard-container">
+        
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content flex justify-between items-center">
+                    <!-- Logo and Title -->
+                    <div class="dashboard-brand flex items-center">
+                        <div class="brand-icon">₿</div>
+                        <div class="brand-text">
+                            <h1 class="dashboard-title">BTC Quantitative Dashboard</h1>
+                            <p class="dashboard-subtitle">Real-time Feature Analysis & Trading Intelligence</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Status and Controls -->
+                    <div class="header-controls flex items-center">
+                        <!-- System Status -->
+                        <div class="status-indicator" id="systemStatus">
+                            <div class="status-dot online" id="statusDot"></div>
+                            <span class="status-text" id="statusText">Operational</span>
+                        </div>
+                        
+                        <!-- Last Updated -->
+                        <div class="last-updated" id="lastUpdated">
+                            <span class="update-label">Updated:</span>
+                            <span class="update-time" id="updateTime">--</span>
+                        </div>
+                        
+                        <!-- Settings Button -->
+                        <button class="btn btn-ghost" id="settingsBtn" title="Dashboard Settings">
+                            <span>⚙️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Section -->
+        <nav class="dashboard-navigation">
+            <div class="container">
+                <div class="nav-content">
+                    <!-- Category Navigation -->
+                    <div class="category-nav" id="categoryNav">
+                        <!-- Dynamic category buttons will be inserted here -->
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="nav-actions">
+                        <button class="btn btn-secondary btn-sm" id="refreshBtn">
+                            <span>🔄</span>
+                            <span>Refresh</span>
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="exportBtn">
+                            <span>📊</span>
+                            <span>Export</span>
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="fullscreenBtn">
+                            <span>⛶</span>
+                            <span>Fullscreen</span>
+                        </button>
+                        <a href="/features" class="btn btn-secondary btn-sm">
+                            <span>🎯</span>
+                            <span>View Features</span>
+                        </a>
+                        <a href="/statistics" class="btn btn-primary btn-sm">
+                            <span>📊</span>
+                            <span>Statistics</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Time Selector Component -->
+        <div class="container">
+            <div id="timeSelectorComponent">
+                <!-- Time selector will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <div class="container">
+                
+                <!-- System Metrics Row -->
+                <section class="metrics-section" id="systemMetrics">
+                    <h2 class="section-title">System Overview</h2>
+                    <div class="grid grid-cols-4" id="metricsGrid">
+                        <!-- Metric cards will be dynamically populated -->
+                    </div>
+                </section>
+
+                <!-- Feature Categories Grid -->
+                <section class="categories-section" id="categoriesSection">
+                    <h2 class="section-title">Feature Categories</h2>
+                    <div class="grid grid-cols-3" id="categoriesGrid">
+                        <!-- Category cards will be dynamically populated -->
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-section" id="chartsSection">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+                        <h2 class="section-title" style="margin-bottom: 0;">Quick Analysis</h2>
+                        <a href="/features" class="btn btn-primary" style="display: flex; align-items: center; gap: var(--space-2);">
+                            <span>🎯</span>
+                            <span>View Detailed Features</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-2" id="chartsGrid">
+                        <!-- Summary charts will be dynamically populated -->
+                    </div>
+                    
+                    <!-- Feature Preview Cards -->
+                    <div class="grid grid-cols-3" style="margin-top: var(--space-8); gap: var(--space-4);">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">🎯 RPN Features</h4>
+                            </div>
+                            <div class="card-content">
+                                <p class="text-secondary" style="font-size: var(--text-sm); margin-bottom: var(--space-4);">Risk Priority Number analysis with wavelet transforms and derivatives</p>
+                                <a href="/features/rpn" class="btn btn-secondary btn-sm">View Analysis</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">👑 Dominance Features</h4>
+                            </div>
+                            <div class="card-content">
+                                <p class="text-secondary" style="font-size: var(--text-sm); margin-bottom: var(--space-4);">Market dominance patterns and circulating supply analysis</p>
+                                <a href="/features/dominance" class="btn btn-secondary btn-sm">View Analysis</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">📊 Statistical Analysis</h4>
+                            </div>
+                            <div class="card-content">
+                                <p class="text-secondary" style="font-size: var(--text-sm); margin-bottom: var(--space-4);">Comprehensive statistical analysis with distribution fitting, normality tests, and risk metrics</p>
+                                <a href="/statistics" class="btn btn-primary btn-sm">View Statistics</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activity Feed -->
+                <section class="activity-section" id="activitySection">
+                    <div class="grid grid-cols-2">
+                        <!-- Recent Activity -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Activity</h3>
+                                <button class="btn btn-ghost btn-sm" id="viewAllActivity">View All</button>
+                            </div>
+                            <div class="activity-feed" id="activityFeed">
+                                <!-- Activity items will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- System Health -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">System Health</h3>
+                                <div class="health-indicator" id="healthIndicator">
+                                    <div class="status-dot online"></div>
+                                    <span>Healthy</span>
+                                </div>
+                            </div>
+                            <div class="health-details" id="healthDetails">
+                                <!-- Health details will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="container">
+                <div class="footer-content flex justify-between items-center">
+                    <div class="footer-info">
+                        <span class="text-secondary">BTC Dashboard v2.0.0</span>
+                        <span class="text-tertiary">•</span>
+                        <span class="text-secondary" id="connectionStatus">Connected</span>
+                    </div>
+                    <div class="footer-stats">
+                        <span class="text-secondary">
+                            Data Points: <span id="totalDataPoints" class="font-mono">--</span>
+                        </span>
+                        <span class="text-tertiary">•</span>
+                        <span class="text-secondary">
+                            Features: <span id="totalFeatures" class="font-mono">--</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading dashboard data...</p>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="error-modal" id="errorModal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="text-danger">⚠️ Dashboard Error</h4>
+                <button class="modal-close" id="closeErrorModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">An unexpected error occurred.</p>
+                <div class="error-details" id="errorDetails" style="display: none;">
+                    <h5>Technical Details:</h5>
+                    <pre id="errorDetailsText"></pre>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="toggleErrorDetails">Show Details</button>
+                <button class="btn btn-primary" id="retryAction">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../static/js/time-bar.js"></script>
+    <script>
+        /**
+         * BTC Dashboard Application
+         * ========================
+         * 
+         * Main dashboard application with real-time updates,
+         * interactive time selection, and comprehensive error handling.
+         */
+
+        class BTCDashboard {
+            constructor() {
+                this.config = {
+                    apiBaseUrl: '/api/v1',
+                    websocketUrl: `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/ws`,
+                    refreshInterval: 30000, // 30 seconds
+                    retryAttempts: 3,
+                    retryDelay: 2000
+                };
+
+                this.state = {
+                    isLoading: false,
+                    currentCategory: 'rpn',
+                    selectedTimeRange: 'all',
+                    websocket: null,
+                    lastUpdate: null,
+                    systemStatus: 'initializing',
+                    categories: []
+                };
+
+                this.components = {
+                    timeSelector: null
+                };
+
+                this.initialize();
+            }
+
+            async initialize() {
+                console.log('🚀 Initializing BTC Dashboard...');
+                
+                try {
+                    this.showLoading('Initializing dashboard...');
+                    
+                    // Initialize components
+                    await this.initializeTimeSelector();
+                    await this.loadInitialData();
+                    await this.setupEventListeners();
+                    await this.connectWebSocket();
+                    
+                    // Start auto-refresh
+                    this.startAutoRefresh();
+                    
+                    this.hideLoading();
+                    
+                    console.log('✅ Dashboard initialized successfully');
+                    
+                } catch (error) {
+                    console.error('❌ Dashboard initialization failed:', error);
+                    this.showError('Failed to initialize dashboard', error);
+                }
+            }
+
+            async initializeTimeSelector() {
+                // Load time selector component
+                const timeSelectorHtml = await this.loadComponent('/components/time-selector/time-selector.html');
+                document.getElementById('timeSelectorComponent').innerHTML = timeSelectorHtml;
+                
+                // Initialize TimeSelector
+                this.components.timeSelector = new TimeSelector({
+                    defaultRange: 'all',
+                    updateCallback: (rangeData) => this.handleTimeRangeChange(rangeData)
+                });
+                
+                console.log('🕒 Time selector initialized');
+            }
+
+            async loadComponent(path) {
+                try {
+                    const response = await axios.get(path);
+                    return response.data;
+                } catch (error) {
+                    console.warn(`Failed to load component ${path}:`, error);
+                    return '<div class="text-center text-secondary">Component not available</div>';
+                }
+            }
+
+            async loadInitialData() {
+                try {
+                    // Load categories first
+                    await this.loadCategories();
+                    
+                    // Load dashboard data
+                    const response = await axios.get(`${this.config.apiBaseUrl}/dashboard`, {
+                        params: { time_range: this.state.selectedTimeRange }
+                    });
+
+                    if (response.data.status === 'success') {
+                        this.updateDashboard(response.data);
+                    } else {
+                        throw new Error(response.data.message || 'Failed to load dashboard data');
+                    }
+                    
+                    // Load current category data
+                    await this.loadCategoryData(this.state.currentCategory);
+
+                } catch (error) {
+                    console.error('Failed to load initial data:', error);
+                    throw error;
+                }
+            }
+            
+            async loadCategories() {
+                try {
+                    const response = await axios.get(`${this.config.apiBaseUrl}/features/categories/list`);
+                    this.state.categories = response.data.categories;
+                    this.renderCategoryNavigation();
+                } catch (error) {
+                    console.error('Failed to load categories:', error);
+                    // Fallback to default categories
+                    this.state.categories = [
+                        { name: 'rpn', title: 'RPN Features', icon: '🎯', color: '#ff6b6b' },
+                        { name: 'binning', title: 'Binning', icon: '📊', color: '#4ecdc4' },
+                        { name: 'dominance', title: 'Dominance', icon: '👑', color: '#45b7d1' },
+                        { name: 'signals', title: 'Signals', icon: '📡', color: '#f9ca24' },
+                        { name: 'advanced', title: 'Advanced', icon: '🚀', color: '#6c5ce7' },
+                        { name: 'transfer_volume', title: 'Transfer Volume', icon: '💱', color: '#fd79a8' }
+                    ];
+                    this.renderCategoryNavigation();
+                }
+            }
+            
+            renderCategoryNavigation() {
+                const categoryNav = document.getElementById('categoryNav');
+                
+                const tabsHTML = this.state.categories.map(category => `
+                    <button class="category-tab ${category.name === this.state.currentCategory ? 'active' : ''}"
+                            data-category="${category.name}"
+                            style="--category-color: ${category.color}">
+                        <span class="category-icon">${category.icon}</span>
+                        <span class="category-title">${category.title}</span>
+                    </button>
+                `).join('');
+                
+                categoryNav.innerHTML = tabsHTML;
+                
+                // Add click handlers
+                categoryNav.addEventListener('click', (e) => {
+                    const tab = e.target.closest('.category-tab');
+                    if (tab) {
+                        const categoryName = tab.dataset.category;
+                        this.switchCategory(categoryName);
+                    }
+                });
+            }
+            
+            async switchCategory(categoryName) {
+                if (categoryName === this.state.currentCategory) return;
+                
+                this.state.currentCategory = categoryName;
+                
+                // Update active tab
+                document.querySelectorAll('.category-tab').forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.category === categoryName);
+                });
+                
+                // Load category data
+                await this.loadCategoryData(categoryName);
+            }
+            
+            async loadCategoryData(categoryName) {
+                try {
+                    this.showLoading(`Loading ${categoryName} features...`);
+                    
+                    const response = await axios.get(`${this.config.apiBaseUrl}/features/category/${categoryName}`, {
+                        params: { 
+                            hours: this.getHoursFromTimeRange(this.state.selectedTimeRange),
+                            limit: 1000 
+                        }
+                    });
+                    
+                    this.renderCategoryContent(response.data);
+                    this.hideLoading();
+                    
+                } catch (error) {
+                    console.error(`Failed to load category ${categoryName}:`, error);
+                    this.showError(`Failed to load ${categoryName} features`, error);
+                    this.hideLoading();
+                }
+            }
+            
+            renderCategoryContent(categoryData) {
+                // Update the charts section with category-specific content
+                const chartsSection = document.getElementById('chartsSection');
+                
+                // Update section title
+                const sectionTitle = chartsSection.querySelector('.section-title');
+                if (sectionTitle) {
+                    sectionTitle.textContent = `${categoryData.info.title} - ${categoryData.info.description}`;
+                }
+                
+                // Render feature charts
+                const chartsGrid = document.getElementById('chartsGrid');
+                const features = categoryData.features;
+                
+                if (Object.keys(features).length === 0) {
+                    chartsGrid.innerHTML = `
+                        <div class="col-span-2 text-center text-secondary py-8">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">${categoryData.info.icon}</div>
+                            <p>No data available for ${categoryData.info.title}</p>
+                            <p class="text-sm">Features may still be processing</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Create charts for each feature
+                const chartPromises = Object.entries(features).map(([featureName, featureData]) => 
+                    this.createFeatureChart(featureName, featureData, categoryData.info.color)
+                );
+                
+                Promise.all(chartPromises).then(charts => {
+                    chartsGrid.innerHTML = charts.join('');
+                });
+            }
+            
+            createFeatureChart(featureName, featureData, color) {
+                const chartId = `chart-${featureName.replace(/[^a-zA-Z0-9]/g, '-')}`;
+                
+                // Prepare data for Plotly
+                const timestamps = featureData.data.map(d => d.timestamp);
+                const values = featureData.data.map(d => d.value);
+                
+                const chartHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">${featureName.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</h4>
+                            <div class="feature-stats">
+                                <span class="stat-value">${featureData.latest_value?.toFixed(4) || 'N/A'}</span>
+                                <span class="stat-label">Latest</span>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <div id="${chartId}" class="chart"></div>
+                        </div>
+                    </div>
+                `;
+                
+                // Render chart after DOM update
+                setTimeout(() => {
+                    const trace = {
+                        x: timestamps,
+                        y: values,
+                        type: 'scatter',
+                        mode: 'lines',
+                        line: { color: color, width: 2 },
+                        name: featureName
+                    };
+                    
+                    const layout = {
+                        margin: { t: 20, r: 20, b: 40, l: 60 },
+                        plot_bgcolor: 'transparent',
+                        paper_bgcolor: 'transparent',
+                        font: { color: '#ffffff', size: 11 },
+                        xaxis: { 
+                            showgrid: true, 
+                            gridcolor: 'rgba(255,255,255,0.1)',
+                            type: 'date'
+                        },
+                        yaxis: { 
+                            showgrid: true, 
+                            gridcolor: 'rgba(255,255,255,0.1)'
+                        },
+                        showlegend: false
+                    };
+                    
+                    Plotly.newPlot(chartId, [trace], layout, { displayModeBar: false });
+                }, 100);
+                
+                return chartHTML;
+            }
+            
+            getHoursFromTimeRange(timeRange) {
+                switch (timeRange) {
+                    case '1h': return 1;
+                    case '24h': return 24;
+                    case '7d': return 168;
+                    case '30d': return 720;
+                    case 'all': default: return 8760; // 1 year
+                }
+            }
+
+            updateDashboard(data) {
+                // Update system metrics
+                this.updateSystemMetrics(data.system_metrics);
+                
+                // Update categories
+                this.updateCategories(data.categories, data.summary_metrics);
+                
+                // Update recent activity
+                this.updateRecentActivity(data.recent_activity);
+                
+                // Update system health
+                this.updateSystemHealth(data.state);
+                
+                // Update footer stats
+                this.updateFooterStats(data.system_metrics);
+                
+                // Update last updated time
+                this.state.lastUpdate = new Date();
+                document.getElementById('updateTime').textContent = this.state.lastUpdate.toLocaleTimeString();
+            }
+
+            updateSystemMetrics(metrics) {
+                const metricsGrid = document.getElementById('metricsGrid');
+                
+                const metricCards = [
+                    {
+                        title: 'Total Features',
+                        value: metrics.total_features || 0,
+                        icon: '🔧',
+                        change: null
+                    },
+                    {
+                        title: 'Active Features', 
+                        value: metrics.active_features || 0,
+                        icon: '✅',
+                        change: null
+                    },
+                    {
+                        title: 'Data Points',
+                        value: (metrics.total_data_points || 0).toLocaleString(),
+                        icon: '📊',
+                        change: null
+                    },
+                    {
+                        title: 'Connected Clients',
+                        value: metrics.connected_clients || 0,
+                        icon: '👥',
+                        change: null
+                    }
+                ];
+
+                metricsGrid.innerHTML = metricCards.map(metric => `
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-icon">${metric.icon}</span>
+                            <h3 class="metric-label">${metric.title}</h3>
+                        </div>
+                        <div class="metric-value font-mono">${metric.value}</div>
+                        ${metric.change ? `<div class="metric-change ${metric.change > 0 ? 'positive' : 'negative'}">${metric.change > 0 ? '+' : ''}${metric.change}%</div>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            updateCategories(categories, summaryMetrics) {
+                const categoriesGrid = document.getElementById('categoriesGrid');
+                const categoryNav = document.getElementById('categoryNav');
+                
+                // Update navigation
+                const navButtons = Object.entries(categories).map(([key, category]) => `
+                    <button class="category-nav-btn" data-category="${key}" style="border-color: ${category.color};">
+                        <span class="category-icon">${category.icon}</span>
+                        <span class="category-name">${category.name}</span>
+                        <span class="category-count">${category.features.length}</span>
+                    </button>
+                `).join('');
+                
+                categoryNav.innerHTML = navButtons;
+                
+                // Update category cards
+                const categoryCards = Object.entries(categories).map(([key, category]) => {
+                    const summary = summaryMetrics[key] || {};
+                    
+                    return `
+                        <div class="category-card card transition" data-category="${key}" style="border-left: 4px solid ${category.color};">
+                            <div class="card-header">
+                                <div class="category-header">
+                                    <span class="category-icon text-2xl">${category.icon}</span>
+                                    <div class="category-info">
+                                        <h3 class="category-title">${category.name}</h3>
+                                        <p class="category-description">${category.description}</p>
+                                    </div>
+                                </div>
+                                <div class="category-status">
+                                    <div class="status-dot ${summary.status === 'active' ? 'online' : 'offline'}"></div>
+                                </div>
+                            </div>
+                            <div class="category-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value font-mono">${summary.feature_count || 0}</span>
+                                    <span class="stat-label">Features</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value font-mono">${(summary.data_points || 0).toLocaleString()}</span>
+                                    <span class="stat-label">Data Points</span>
+                                </div>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn btn-primary btn-sm view-category-btn" data-category="${key}">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                categoriesGrid.innerHTML = categoryCards;
+            }
+
+            updateRecentActivity(activities) {
+                const activityFeed = document.getElementById('activityFeed');
+                
+                if (!activities || activities.length === 0) {
+                    activityFeed.innerHTML = '<p class="text-center text-secondary">No recent activity</p>';
+                    return;
+                }
+                
+                const activityItems = activities.slice(0, 10).map(activity => `
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            ${this.getActivityIcon(activity.type)}
+                        </div>
+                        <div class="activity-content">
+                            <p class="activity-description">${activity.description}</p>
+                            <span class="activity-time text-sm text-secondary">
+                                ${new Date(activity.timestamp).toLocaleString()}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+                
+                activityFeed.innerHTML = activityItems;
+            }
+
+            getActivityIcon(type) {
+                const icons = {
+                    'feature_update': '🔄',
+                    'chart_generated': '📊', 
+                    'data_refresh': '📡',
+                    'system_event': '⚙️',
+                    'error': '⚠️',
+                    'default': '📝'
+                };
+                
+                return icons[type] || icons['default'];
+            }
+
+            updateSystemHealth(systemState) {
+                const statusDot = document.getElementById('statusDot');
+                const statusText = document.getElementById('statusText');
+                const healthDetails = document.getElementById('healthDetails');
+                
+                // Update status indicator
+                statusDot.className = `status-dot ${systemState.system_status === 'operational' ? 'online' : 'warning'}`;
+                statusText.textContent = systemState.system_status === 'operational' ? 'Operational' : 'Warning';
+                
+                // Update health details
+                healthDetails.innerHTML = `
+                    <div class="health-item">
+                        <span class="health-label">Status:</span>
+                        <span class="health-value text-${systemState.system_status === 'operational' ? 'success' : 'warning'}">
+                            ${systemState.system_status}
+                        </span>
+                    </div>
+                    <div class="health-item">
+                        <span class="health-label">Connected Clients:</span>
+                        <span class="health-value font-mono">${systemState.connected_clients}</span>
+                    </div>
+                    <div class="health-item">
+                        <span class="health-label">Last Update:</span>
+                        <span class="health-value font-mono text-sm">
+                            ${systemState.last_update ? new Date(systemState.last_update).toLocaleString() : '--'}
+                        </span>
+                    </div>
+                `;
+            }
+
+            updateFooterStats(metrics) {
+                document.getElementById('totalDataPoints').textContent = (metrics.total_data_points || 0).toLocaleString();
+                document.getElementById('totalFeatures').textContent = metrics.total_features || 0;
+            }
+
+            async handleTimeRangeChange(rangeData) {
+                console.log('🕒 Time range changed:', rangeData);
+                
+                this.state.selectedTimeRange = rangeData.range;
+                
+                try {
+                    this.showLoading('Updating data for new time range...');
+                    
+                    // Reload dashboard data with new time range
+                    await this.loadInitialData();
+                    
+                    this.hideLoading();
+                    
+                } catch (error) {
+                    console.error('Failed to update for new time range:', error);
+                    this.showError('Failed to update data for selected time range', error);
+                }
+            }
+
+            setupEventListeners() {
+                // Category navigation
+                document.addEventListener('click', (e) => {
+                    if (e.target.matches('.view-category-btn') || e.target.closest('.view-category-btn')) {
+                        const btn = e.target.matches('.view-category-btn') ? e.target : e.target.closest('.view-category-btn');
+                        const category = btn.dataset.category;
+                        this.navigateToCategory(category);
+                    }
+                });
+
+                // Refresh button
+                document.getElementById('refreshBtn').addEventListener('click', () => {
+                    this.refreshDashboard();
+                });
+
+                // Error modal
+                document.getElementById('closeErrorModal').addEventListener('click', () => {
+                    this.hideError();
+                });
+
+                // Fullscreen toggle
+                document.getElementById('fullscreenBtn').addEventListener('click', () => {
+                    this.toggleFullscreen();
+                });
+            }
+
+            navigateToCategory(category) {
+                console.log(`🔗 Navigating to category: ${category}`);
+                
+                // In a real application, this would navigate to the category page
+                // For now, show an alert
+                alert(`Navigating to ${category} category page...`);
+            }
+
+            async refreshDashboard() {
+                console.log('🔄 Refreshing dashboard...');
+                
+                try {
+                    this.showLoading('Refreshing dashboard data...');
+                    await this.loadInitialData();
+                    this.hideLoading();
+                } catch (error) {
+                    console.error('Failed to refresh dashboard:', error);
+                    this.showError('Failed to refresh dashboard', error);
+                }
+            }
+
+            connectWebSocket() {
+                try {
+                    this.state.websocket = new WebSocket(`${this.config.websocketUrl}/dashboard`);
+                    
+                    this.state.websocket.onopen = () => {
+                        console.log('🔗 WebSocket connected');
+                        document.getElementById('connectionStatus').textContent = 'Connected';
+                    };
+                    
+                    this.state.websocket.onmessage = (event) => {
+                        const data = JSON.parse(event.data);
+                        this.handleWebSocketMessage(data);
+                    };
+                    
+                    this.state.websocket.onclose = () => {
+                        console.log('🔌 WebSocket disconnected');
+                        document.getElementById('connectionStatus').textContent = 'Disconnected';
+                        
+                        // Attempt to reconnect after 5 seconds
+                        setTimeout(() => {
+                            console.log('🔄 Attempting to reconnect WebSocket...');
+                            this.connectWebSocket();
+                        }, 5000);
+                    };
+                    
+                } catch (error) {
+                    console.error('WebSocket connection failed:', error);
+                    document.getElementById('connectionStatus').textContent = 'Connection Failed';
+                }
+            }
+
+            handleWebSocketMessage(data) {
+                console.log('📨 WebSocket message received:', data);
+                
+                if (data.type === 'dashboard_update') {
+                    // Update dashboard with real-time data
+                    this.updateDashboard(data.data);
+                } else if (data.type === 'system_status') {
+                    // Update system status
+                    this.updateSystemHealth(data.data);
+                } else if (data.type === 'data_update' || data.type === 'full_update' || data.type === 'incremental_update') {
+                    // Data was updated by pipeline - refresh current category
+                    console.log('🔄 Data update received, refreshing current category...');
+                    this.refreshCurrentCategory();
+                } else if (data.type === 'feature_update') {
+                    // Specific features were updated
+                    console.log('🔄 Feature update received:', data.features);
+                    if (data.features && data.features.includes(this.state.currentCategory)) {
+                        this.refreshCurrentCategory();
+                    }
+                }
+            }
+            
+            async refreshCurrentCategory() {
+                try {
+                    await this.loadCategoryData(this.state.currentCategory);
+                    
+                    // Update last updated time
+                    this.state.lastUpdate = new Date();
+                    document.getElementById('updateTime').textContent = this.state.lastUpdate.toLocaleTimeString();
+                    
+                    // Show brief notification
+                    this.showBriefNotification('📊 Data refreshed');
+                    
+                } catch (error) {
+                    console.error('Failed to refresh current category:', error);
+                }
+            }
+            
+            showBriefNotification(message, duration = 2000) {
+                // Create a brief notification toast
+                const notification = document.createElement('div');
+                notification.className = 'notification-toast';
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: rgba(0, 255, 136, 0.9);
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 6px;
+                    z-index: 10000;
+                    font-size: 14px;
+                    font-weight: 500;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                    animation: slideIn 0.3s ease-out;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease-in';
+                    setTimeout(() => notification.remove(), 300);
+                }, duration);
+            }
+
+            startAutoRefresh() {
+                setInterval(() => {
+                    if (!this.state.isLoading) {
+                        console.log('⏰ Auto-refreshing dashboard...');
+                        this.refreshDashboard();
+                    }
+                }, this.config.refreshInterval);
+            }
+
+            toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+
+            showLoading(message = 'Loading...') {
+                this.state.isLoading = true;
+                const overlay = document.getElementById('loadingOverlay');
+                overlay.querySelector('.loading-text').textContent = message;
+                overlay.style.display = 'flex';
+            }
+
+            hideLoading() {
+                this.state.isLoading = false;
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }
+
+            showError(message, error = null) {
+                const modal = document.getElementById('errorModal');
+                document.getElementById('errorMessage').textContent = message;
+                
+                if (error) {
+                    document.getElementById('errorDetailsText').textContent = JSON.stringify(error, null, 2);
+                    document.getElementById('toggleErrorDetails').style.display = 'block';
+                } else {
+                    document.getElementById('toggleErrorDetails').style.display = 'none';
+                }
+                
+                modal.style.display = 'flex';
+                this.hideLoading();
+            }
+
+            hideError() {
+                document.getElementById('errorModal').style.display = 'none';
+            }
+        }
+
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.dashboard = new BTCDashboard();
+        });
+    </script>
+
+    <style>
+        /* Dashboard-specific styles */
+        .dashboard-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--surface-primary));
+            border-bottom: 1px solid var(--surface-border);
+            padding: var(--space-6) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .dashboard-brand {
+            gap: var(--space-4);
+        }
+
+        .brand-icon {
+            font-size: 3rem;
+            color: var(--primary-orange);
+        }
+
+        .dashboard-title {
+            font-size: var(--text-3xl);
+            margin: 0;
+            background: linear-gradient(45deg, var(--primary-orange), var(--primary-orange-light));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-subtitle {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .header-controls {
+            gap: var(--space-6);
+        }
+
+        .dashboard-navigation {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--surface-border);
+            padding: var(--space-4) 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-nav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .category-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            background: var(--surface-primary);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all var(--duration-fast) var(--ease-out);
+            font-size: var(--text-sm);
+        }
+
+        .category-nav-btn:hover {
+            background: var(--surface-secondary);
+            transform: translateY(-1px);
+        }
+
+        .category-count {
+            background: var(--surface-border);
+            color: var(--text-secondary);
+            padding: 2px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-family: var(--font-mono);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .dashboard-main {
+            flex: 1;
+            padding: var(--space-8) 0;
+        }
+
+        .section-title {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+        }
+
+        .metrics-section,
+        .categories-section,
+        .charts-section,
+        .activity-section {
+            margin-bottom: var(--space-12);
+        }
+
+        .category-card {
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            flex: 1;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-title {
+            margin: 0 0 var(--space-1) 0;
+            font-size: var(--text-lg);
+        }
+
+        .category-description {
+            margin: 0;
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .category-stats {
+            display: flex;
+            gap: var(--space-6);
+            margin: var(--space-4) 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: var(--text-lg);
+            font-weight: var(--font-bold);
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: var(--text-xs);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .category-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .activity-feed {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            font-size: var(--text-lg);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-description {
+            margin: 0 0 var(--space-1) 0;
+            font-size: var(--text-sm);
+            color: var(--text-primary);
+        }
+
+        .activity-time {
+            display: block;
+        }
+
+        .health-item {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-2) 0;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .health-item:last-child {
+            border-bottom: none;
+        }
+
+        .health-label {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .health-value {
+            font-size: var(--text-sm);
+            color: var(--text-primary);
+        }
+
+        .dashboard-footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--surface-border);
+            padding: var(--space-4) 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            font-size: var(--text-sm);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-overlay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--surface-border);
+            border-top: 4px solid var(--primary-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--space-4);
+        }
+
+        .error-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: var(--text-2xl);
+            color: var(--text-secondary);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: var(--space-6);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-3);
+            padding: var(--space-6);
+            border-top: 1px solid var(--surface-border);
+        }
+
+        .error-details {
+            margin-top: var(--space-4);
+            display: none;
+        }
+
+        .error-details pre {
+            background: var(--surface-primary);
+            padding: var(--space-3);
+            border-radius: var(--radius-md);
+            font-size: var(--text-xs);
+            overflow-x: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                padding: var(--space-4) 0;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: var(--space-4);
+                align-items: flex-start;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: var(--space-4);
+                align-items: stretch;
+            }
+            
+            .category-nav {
+                justify-content: center;
+            }
+            
+            .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-cols-3 {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .grid-cols-2 {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-cols-4 {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .category-stats {
+                justify-content: space-around;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Default configuration for the FHMV data-management module
+# ----------------------------------------------------------
+# Copy this file and adjust values for each deployment target. Never store
+# production credentials in source control. Environment variables always
+# override the values defined here.
+
+database:
+  host: localhost
+  port: 5432
+  database: fhmv
+  user: fhmv_admin
+  password: ""
+  sslmode: prefer
+  connect_timeout: 10
+  application_name: fhmv_data_manager
+
+database_profiles:
+  local:
+    database: fhmv_dev
+    user: fhmv_dev
+    password: ""
+  ci:
+    database: fhmv_ci
+    user: fhmv_ci
+    password: ""
+
+services:
+  glassnode:
+    api_key: ""
+    base_url: https://api.glassnode.com/v1/
+    request_interval_seconds: 6   # Free tier allows ~10 requests/minute
+    timeout_seconds: 30
+
+logging:
+  level: INFO
+  format: "%(asctime)s [%(levelname)s] %(name)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+
+processing:
+  batch_hours: 168
+  max_backfill_days: 1825
+  chunk_size: 5000
+
+export:
+  default_format: csv
+  supported_formats: [csv, parquet, json]
