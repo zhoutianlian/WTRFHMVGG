@@ -1,0 +1,9 @@
+glassnode:
+  api_key: '2RAtHHvw9MTt8KKQZVoxYizVgPZ'
+  base_url: "https://api.glassnode.com/v1/"
+
+logging:
+  log_dir: 'data'
+  log_module: 'GlassNode'
+  level: INFO
+  retention: 7          # Keep data for 7 days

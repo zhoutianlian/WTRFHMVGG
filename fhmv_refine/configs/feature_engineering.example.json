@@ -1,0 +1,66 @@
+{
+  "feature": {
+    "bar_minutes": null,
+    "decision_minutes": 10,
+    "horizon_minutes": 30,
+
+    "enable_price_logp": true,
+    "enable_price_r_bar": true,
+    "enable_price_momentum": true,
+    "enable_price_realized_vol": true,
+    "enable_price_T": true,
+
+    "enable_liq_logTotalP": true,
+    "enable_liq_sdom": true,
+    "enable_liq_dom": true,
+    "enable_liq_rpn": true,
+    "enable_liq_zscores": true,
+    "enable_liq_deltas": true,
+
+    "enable_hmm_probs": true,
+    "enable_hmm_entropy": true,
+    "enable_hmm_conf": true,
+    "enable_hmm_duration": true,
+
+    "enable_difference": true,
+    "enable_difference_kind_enc": true,
+    "enable_difference_x_transforms": true,
+
+    "mom_windows_min": [60, 180, 720],
+    "vol_windows_min": [60, 180, 720],
+    "liq_z_window_min": 720,
+
+    "enable_liq_spike_kama": true,
+    "liq_spike_window_min": 1440,
+    "liq_kama_fast_ema": 2,
+    "liq_kama_slow_ema": 30,
+
+    "enable_liq_roc": true,
+    "liq_roc_smooth_window_min": 780,
+
+    "recompute_difference_if_possible": true,
+    "diff_mad_lookback_min": 14400,
+    "kalman_q": 0.001,
+    "kalman_r": 1.0,
+    "kalman_nu": 5.0,
+
+    "enable_price_kalman_slope": true,
+    "price_kalman_process_noise": 0.01,
+    "price_kalman_measurement_noise": 1.0,
+
+    "enable_price_vol_adaptive": true,
+    "price_vol_adaptive_short_window_min": 360,
+    "price_vol_adaptive_long_window_min": 1440,
+    "price_vol_adaptive_min_weight": 0.3
+  },
+  "fhmv": {
+    "engine": "fast",
+    "covariance_type": "diag",
+    "magnitude_update_every": 3
+  },
+  "output": {
+    "level": "decision",
+    "format": "parquet",
+    "only_model_features": false
+  }
+}

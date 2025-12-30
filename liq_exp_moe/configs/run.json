@@ -1,0 +1,17 @@
+{
+  "task": "append_new_predictions",
+  "input_path": "liq_pressure_hmm/output/hmm_state.csv",
+  "existing_pred_path": "liq_exp_moe/predictions/moe_exp.csv",
+  "output_path": "liq_exp_moe/predictions/moe_exp.csv",
+  "subset_output_path": "liq_exp_moe/predictions/moe_exp_subset.csv",
+  "model_path": "liq_exp_moe/trained_model/model.joblib",
+  "log_dir": "liq_exp_moe/logs",
+  "backtest_config": {
+    "horizon": 3,
+    "bar_minutes": 10,
+    "train_days": 1460,
+    "refit_every": 144,
+    "min_train_samples": 500,
+    "kappa": 50.0
+  }
+}

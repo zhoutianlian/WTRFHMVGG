@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTR Quantitative Trading Dashboard - Advanced with Gemini AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <style>
+        /* Custom font - Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0D1117;
+            color: #C9D1D9;
+        }
+        .sidebar {
+            background-color: #161B22;
+            border-right-color: #30363D;
+        }
+        .card {
+            background-color: #161B22;
+            border: 1px solid #30363D;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1), 0 0 0 1px rgba(48, 54, 61, 0.5);
+            transition: all 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15), 0 4px 6px -4px rgba(0,0,0,0.15), 0 0 0 1px rgba(88, 166, 255, 0.3);
+        }
+        .card-title { color: #F0F6FC; }
+        .card-subtitle { color: #8B949E; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #161B22; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #30363D; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #58A6FF; }
+
+        .wtr-logo {
+            font-weight: 800; font-size: 2rem; letter-spacing: -0.05em;
+            display: flex; align-items: center; color: #F0F6FC;
+        }
+        .wtr-logo .w, .wtr-logo .r { color: #58A6FF; }
+        .wtr-logo .t { color: #3FB950; position: relative; }
+        .wtr-logo .t::after {
+            content: ''; position: absolute; bottom: 3px; left: 55%;
+            transform: translateX(-50%); width: 3px; height: 8px;
+            background-color: #3FB950; border-radius: 1.5px;
+        }
+
+        .nav-link { color: #8B949E; transition: all 0.2s ease-in-out; }
+        .nav-link:hover, .nav-link-active:hover {
+            color: #F0F6FC; background-color: rgba(88, 166, 255, 0.1);
+        }
+        .nav-link-active {
+            color: #F0F6FC;
+            background-image: linear-gradient(to right, #58A6FF, #3081F7);
+            box-shadow: 0 2px 10px -3px rgba(88, 166, 255, 0.5);
+        }
+
+        .data-table thead th {
+            background-color: #0D1117; color: #8B949E;
+            border-bottom: 2px solid #30363D;
+        }
+        .data-table tbody tr { border-bottom: 1px solid #21262D; transition: background-color 0.2s ease; }
+        .data-table tbody tr:hover { background-color: rgba(88, 166, 255, 0.05); }
+        .status-dot {
+            width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px;
+        }
+        .status-dot.active { background-color: #3FB950; box-shadow: 0 0 5px #3FB950; animation: pulse-green 2s infinite; }
+        .status-dot.review { background-color: #F7B029; box-shadow: 0 0 5px #F7B029; animation: pulse-orange 2s infinite;}
+        .status-dot.paused { background-color: #8B949E; }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 3px rgba(63, 185, 80, 0.7); }
+            50% { box-shadow: 0 0 8px rgba(63, 185, 80, 1); }
+            100% { box-shadow: 0 0 3px rgba(63, 185, 80, 0.7); }
+        }
+        @keyframes pulse-orange {
+            0% { box-shadow: 0 0 3px rgba(247, 176, 41, 0.7); }
+            50% { box-shadow: 0 0 8px rgba(247, 176, 41, 1); }
+            100% { box-shadow: 0 0 3px rgba(247, 176, 41, 0.7); }
+        }
+
+        .kpi-card {
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 1.25rem;
+            background: linear-gradient(145deg, #1A202C, #2D3748);
+            border: 1px solid #30363D; border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .kpi-card:hover { border-color: #58A6FF; transform: scale(1.02); }
+        .kpi-value { font-size: 2.25rem; font-weight: 700; line-height: 1.1; }
+        .kpi-label { font-size: 0.875rem; color: #8B949E; }
+        .kpi-icon-wrapper {
+            background-color: rgba(88, 166, 255, 0.1); border-radius: 50%;
+            padding: 0.75rem; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .kpi-icon-wrapper svg {
+            color: #58A6FF; width: 1.75rem; height: 1.75rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem; border-radius: 0.375rem; font-weight: 500;
+            transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-primary {
+            background-color: #58A6FF; color: #0D1117;
+            box-shadow: 0 1px 3px rgba(88, 166, 255, 0.3);
+        }
+        .btn-primary:hover { background-color: #3081F7; box-shadow: 0 2px 8px rgba(88, 166, 255, 0.5); }
+        .btn-secondary {
+            background-color: #21262D; color: #C9D1D9; border: 1px solid #30363D;
+        }
+        .btn-secondary:hover { background-color: #30363D; border-color: #58A6FF; }
+        .btn-ghost { color: #58A6FF; }
+        .btn-ghost:hover { background-color: rgba(88, 166, 255, 0.1); }
+        .btn-ai { /* Style for AI buttons */
+            background-color: rgba(163, 113, 247, 0.15); /* Purple accent from KPI card */
+            color: #A371F7;
+            border: 1px solid rgba(163, 113, 247, 0.3);
+            padding: 0.25rem 0.5rem; /* Smaller padding for table buttons */
+            font-size: 0.75rem; /* Smaller font */
+        }
+        .btn-ai:hover {
+            background-color: rgba(163, 113, 247, 0.3);
+            color: #C3A4F9;
+        }
+
+
+        .input-field {
+            background-color: #0D1117; border: 1px solid #30363D; color: #C9D1D9;
+            padding: 0.6rem 0.8rem; border-radius: 0.375rem;
+        }
+        .input-field:focus {
+            outline: none; border-color: #58A6FF;
+            box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.3);
+        }
+        .input-field::placeholder { color: #8B949E; }
+
+        .icon-sm { width: 1rem; height: 1rem; }
+        .icon-md { width: 1.25rem; height: 1.25rem; }
+        .icon-lg { width: 1.5rem; height: 1.5rem; }
+
+        /* Modal Styling */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(13, 17, 23, 0.8); /* Dark overlay */
+            display: flex; align-items: center; justify-content: center;
+            z-index: 50; opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background-color: #161B22; /* Card background */
+            padding: 1.5rem 2rem; /* 24px 32px */
+            border-radius: 0.75rem; /* 12px */
+            border: 1px solid #30363D;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3), 0 8px 10px -6px rgba(0,0,0,0.3);
+            width: 90%; max-width: 600px;
+            max-height: 80vh; overflow-y: auto;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-title { font-size: 1.5rem; font-weight: 600; color: #F0F6FC; margin-bottom: 1rem; }
+        .modal-body { color: #C9D1D9; line-height: 1.6; white-space: pre-wrap; } /* pre-wrap to respect newlines from LLM */
+        .modal-body p { margin-bottom: 0.75rem; }
+        .modal-body strong { color: #8B949E; }
+        .modal-close-btn {
+            position: absolute; top: 1rem; right: 1rem;
+            color: #8B949E;
+        }
+        .modal-close-btn:hover { color: #F0F6FC; }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid #30363D; /* Light grey */
+            border-top: 4px solid #58A6FF; /* Blue */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body class="text-slate-800">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 sidebar p-6 space-y-6 hidden md:flex md:flex-col print:hidden">
+            <div class="wtr-logo mb-8">
+                <span class="w">W</span><span class="t">T</span><span class="r">R</span>&nbsp;<span class="text-lg font-normal opacity-80">Quant</span>
+            </div>
+            <nav class="space-y-2 flex-grow">
+                <a href="#" class="nav-link nav-link-active flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                    Strategies
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Portfolio
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    Market Analysis
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Backtesting
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                    News & Alerts
+                </a>
+            </nav>
+            <div class="mt-auto">
+                 <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Settings
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 bg-[#0D1117]">
+            <header class="mb-8 print:hidden header-bar">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-semibold card-title">Dashboard Overview</h1>
+                        <p class="card-subtitle mt-1">Welcome back, Analyst! Your market insights await.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <input type="search" placeholder="Search strategies, assets..." class="input-field pl-10 pr-4 py-2 w-64">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+                        </div>
+                        <button class="p-2.5 rounded-full hover:bg-gray-700 transition-colors relative">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md text-gray-300 w-5 h-5"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <span class="absolute top-1 right-1 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-gray-800"></span>
+                        </button>
+                        <img src="https://placehold.co/40x40/58A6FF/0D1117?text=AU&font=Inter" alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-[#58A6FF]">
+                    </div>
+                </div>
+            </header>
+
+            <div class="md:hidden mb-4 print:hidden">
+                <button id="mobileMenuButton" class="p-2 rounded-md text-gray-300 hover:bg-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-lg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden bg-[#161B22] p-4 rounded-lg shadow-lg mb-4 print:hidden border border-[#30363D]">
+                 <div class="wtr-logo text-gray-100 mb-4">
+                    <span class="w">W</span><span class="t">T</span><span class="r">R</span>&nbsp;<span class="text-lg font-normal opacity-80">Quant</span>
+                </div>
+                <nav class="space-y-1">
+                    <a href="#" class="nav-link nav-link-active flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                        Strategies
+                    </a>
+                    <a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Portfolio
+                    </a>
+                     <a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md mr-2 align-middle"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="kpi-card card">
+                    <div>
+                        <p class="kpi-label">Total Portfolio Value</p>
+                        <p class="kpi-value text-[#58A6FF]">$1,234,567.89</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-2">
+                        <span class="text-sm text-emerald-400 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm mr-1 align-middle"><line x1="7" x2="17" y1="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                             +2.1% today
+                        </span>
+                        <div class="kpi-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi-card card">
+                    <div>
+                        <p class="kpi-label">Active Strategies</p>
+                        <p class="kpi-value text-[#3FB950]">5</p>
+                    </div>
+                     <div class="flex justify-between items-end mt-2">
+                        <span class="text-sm text-gray-400">2 High Risk</span>
+                        <div class="kpi-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi-card card">
+                    <div>
+                        <p class="kpi-label">Overall Sharpe Ratio</p>
+                        <p class="kpi-value text-[#F7B029]">1.85</p>
+                    </div>
+                    <div class="flex justify-between items-end mt-2">
+                         <span class="text-sm text-emerald-400">Improving</span>
+                        <div class="kpi-icon-wrapper">
+                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi-card card">
+                    <div>
+                        <p class="kpi-label">Win Rate (Avg)</p>
+                        <p class="kpi-value text-[#A371F7]">62%</p>
+                    </div>
+                     <div class="flex justify-between items-end mt-2">
+                        <span class="text-sm text-red-400 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm mr-1 align-middle"><line x1="7" x2="17" y1="7" y2="17"/><polyline points="17 7 17 17 7 17"/></svg>
+                            -0.5% vs last week
+                        </span>
+                        <div class="kpi-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 card p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold card-title">Portfolio Performance</h2>
+                            <p class="text-sm card-subtitle">Last 12 Months</p>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button class="btn btn-secondary text-xs px-2 py-1">1M</button>
+                            <button class="btn btn-secondary text-xs px-2 py-1">6M</button>
+                            <button class="btn btn-primary text-xs px-2 py-1">1Y</button>
+                            <button class="btn btn-secondary text-xs px-2 py-1">All</button>
+                        </div>
+                    </div>
+                    <div class="h-80 md:h-96">
+                        <canvas id="portfolioChartAdvanced"></canvas>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                     <div>
+                        <h2 class="text-xl font-semibold card-title">Strategy Allocation</h2>
+                        <p class="text-sm card-subtitle">By Invested Capital</p>
+                    </div>
+                    <div class="h-80 md:h-96 mt-4 flex items-center justify-center">
+                        <canvas id="strategyAllocationChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 card p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold card-title">Active Trading Strategies</h2>
+                         <div class="flex items-center space-x-2">
+                            <button id="generateStrategyIdeaBtn" class="btn btn-ai">✨ 生成策略思路</button>
+                            <button class="btn btn-ghost text-sm">
+                                View All Strategies
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm ml-1.5 align-middle"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[700px] text-sm text-left data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Strategy Name</th>
+                                    <th scope="col" class="px-6 py-3">Asset Class</th>
+                                    <th scope="col" class="px-6 py-3 text-right">P&L (24h)</th>
+                                    <th scope="col" class="px-6 py-3 text-right">Total P&L</th>
+                                    <th scope="col" class="px-6 py-3">Risk Level</th>
+                                    <th scope="col" class="px-6 py-3">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-center">Actions</th>
+                                    <th scope="col" class="px-6 py-3 text-center">AI Insights</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="strategy-row cursor-pointer">
+                                    <td class="px-6 py-4 font-medium text-gray-100 strategy-name">Momentum Scalper X</td>
+                                    <td class="px-6 py-4 asset-class">Forex (EUR/USD)</td>
+                                    <td class="px-6 py-4 text-emerald-400 text-right">+$1,250.75</td>
+                                    <td class="px-6 py-4 text-emerald-400 text-right">+$15,670.20</td>
+                                    <td class="px-6 py-4 risk-level"><span class="px-2.5 py-1 text-xs font-semibold text-yellow-300 bg-yellow-700/50 rounded-full">Medium</span></td>
+                                    <td class="px-6 py-4"><span class="status-dot active"></span>Active</td>
+                                    <td class="px-6 py-4 text-center space-x-2">
+                                        <button class="p-1.5 text-gray-400 hover:text-[#58A6FF]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm align-middle"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></button>
+                                        <button class="p-1.5 text-gray-400 hover:text-[#F7B029]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm align-middle"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>
+                                        <button class="p-1.5 text-gray-400 hover:text-red-500"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm align-middle"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></svg></button>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn btn-ai analyze-strategy-btn">✨ 分析</button>
+                                    </td>
+                                </tr>
+                                <tr class="strategy-row cursor-pointer">
+                                    <td class="px-6 py-4 font-medium text-gray-100 strategy-name">Arbitrage Bot Alpha</td>
+                                    <td class="px-6 py-4 asset-class">Crypto (BTC/ETH)</td>
+                                    <td class="px-6 py-4 text-red-400 text-right">-$320.50</td>
+                                    <td class="px-6 py-4 text-emerald-400 text-right">+$8,230.00</td>
+                                    <td class="px-6 py-4 risk-level"><span class="px-2.5 py-1 text-xs font-semibold text-red-300 bg-red-700/50 rounded-full">High</span></td>
+                                    <td class="px-6 py-4"><span class="status-dot active"></span>Active</td>
+                                    <td class="px-6 py-4 text-center space-x-2">
+                                        <button class="p-1.5 text-gray-400 hover:text-[#58A6FF]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm align-middle"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></button>
+                                        <button class="p-1.5 text-gray-400 hover:text-[#F7B029]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm align-middle"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>
+                                        <button class="p-1.5 text-gray-400 hover:text-red-500"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm align-middle"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></svg></button>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn btn-ai analyze-strategy-btn">✨ 分析</button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="aiAnalysisModal" class="modal-overlay">
+        <div class="modal-content relative">
+            <button id="closeAiAnalysisModalBtn" class="modal-close-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-md"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h3 id="aiModalTitle" class="modal-title">AI 分析结果</h3>
+            <div id="aiModalBody" class="modal-body mt-4">
+                <div class="loader"></div> </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeMobileMenu();
+            initializeCharts();
+            initializeGeminiFeatures();
+
+            function initializeMobileMenu() {
+                const mobileMenuButton = document.getElementById('mobileMenuButton');
+                const mobileMenu = document.getElementById('mobileMenu');
+                if (mobileMenuButton && mobileMenu) {
+                    mobileMenuButton.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+                } else {
+                    console.warn("Mobile menu button or panel not found.");
+                }
+            }
+
+            function initializeCharts() {
+                const portfolioCtxAdvanced = document.getElementById('portfolioChartAdvanced')?.getContext('2d');
+                if (portfolioCtxAdvanced) {
+                    const gradient = portfolioCtxAdvanced.createLinearGradient(0, 0, 0, 400);
+                    gradient.addColorStop(0, 'rgba(88, 166, 255, 0.5)');
+                    gradient.addColorStop(1, 'rgba(88, 166, 255, 0.05)');
+
+                    const generateTimeSeriesData = (numPoints, baseValue, volatility) => {
+                        const data = [];
+                        let currentValue = baseValue;
+                        for (let i = 0; i < numPoints; i++) {
+                            data.push({
+                                x: new Date(new Date().getFullYear(), new Date().getMonth() - (numPoints - 1 - i), 1).getTime(),
+                                y: currentValue
+                            });
+                            currentValue += (Math.random() - 0.45) * volatility * currentValue;
+                            currentValue = Math.max(currentValue, baseValue * 0.5);
+                        }
+                        return data;
+                    };
+
+                    const portfolioData = generateTimeSeriesData(12, 1000000, 0.05);
+
+                    new Chart(portfolioCtxAdvanced, {
+                        type: 'line',
+                        data: {
+                            datasets: [{
+                                label: 'Portfolio Value ($)',
+                                data: portfolioData,
+                                borderColor: '#58A6FF',
+                                backgroundColor: gradient,
+                                tension: 0.4, fill: true, pointRadius: 0, pointHoverRadius: 6,
+                                pointBackgroundColor: '#58A6FF', pointBorderColor: '#0D1117',
+                                pointHoverBorderWidth: 2, borderWidth: 2.5,
+                            }]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: false,
+                                    ticks: { callback: function(value) { return '$' + (value/1000).toFixed(0) + 'K'; }, color: '#8B949E', font: { size: 10 }},
+                                    grid: { color: '#30363D', borderColor: '#30363D' }
+                                },
+                                x: {
+                                    type: 'time', time: { unit: 'month', tooltipFormat: 'MMM yy', displayFormats: { month: 'MMM' } },
+                                    ticks: { color: '#8B949E', font: { size: 10 } }, grid: { display: false }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    mode: 'index', intersect: false, backgroundColor: '#0D1117',
+                                    titleColor: '#F0F6FC', bodyColor: '#C9D1D9',
+                                    borderColor: '#30363D', borderWidth: 1, padding: 10, displayColors: false,
+                                    callbacks: {
+                                        title: function(tooltipItems) {
+                                            const date = new Date(tooltipItems[0].parsed.x);
+                                            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                                        },
+                                        label: function(context) { return `Value: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y)}`; }
+                                    }
+                                }
+                            },
+                            interaction: { mode: 'nearest', axis: 'x', intersect: false }
+                        }
+                    });
+                } else { console.warn("Portfolio chart canvas element not found."); }
+
+                const allocationCtx = document.getElementById('strategyAllocationChart')?.getContext('2d');
+                if (allocationCtx) {
+                    new Chart(allocationCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Momentum Scalper X', 'Arbitrage Bot Alpha', 'Mean Reversion Pro', 'Volatility Edge', 'Other'],
+                            datasets: [{
+                                label: 'Strategy Allocation', data: [35, 25, 20, 15, 5],
+                                backgroundColor: ['rgba(88, 166, 255, 0.8)','rgba(63, 185, 80, 0.8)','rgba(247, 176, 41, 0.8)','rgba(163, 113, 247, 0.8)','rgba(139, 148, 158, 0.7)'],
+                                borderColor: '#161B22', borderWidth: 3, hoverOffset: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false, cutout: '65%',
+                            plugins: {
+                                legend: { position: 'bottom', labels: { color: '#C9D1D9', font: { size: 11 }, padding: 15, usePointStyle: true, pointStyle: 'rectRounded'}},
+                                tooltip: {
+                                    backgroundColor: '#0D1117', titleColor: '#F0F6FC', bodyColor: '#C9D1D9',
+                                    borderColor: '#30363D', borderWidth: 1, padding: 10,
+                                    callbacks: { label: function(context) { return `${context.label}: ${context.parsed}%`; } }
+                                },
+                                title: { display: true, text: 'Asset Allocation', color: '#F0F6FC', font: { size: 16, weight: '600' }, padding: { top: 10, bottom: 0 }, align: 'center', position: 'top'}
+                            }
+                        }
+                    });
+                } else { console.warn("Allocation chart canvas element not found."); }
+            }
+
+            // --- Gemini API Integration ---
+            function initializeGeminiFeatures() {
+                const aiAnalysisModal = document.getElementById('aiAnalysisModal');
+                const closeAiAnalysisModalBtn = document.getElementById('closeAiAnalysisModalBtn');
+                const aiModalTitle = document.getElementById('aiModalTitle');
+                const aiModalBody = document.getElementById('aiModalBody');
+
+                if (!aiAnalysisModal || !closeAiAnalysisModalBtn || !aiModalTitle || !aiModalBody) {
+                    console.error("AI Modal elements not found. AI features will not work.");
+                    return;
+                }
+
+                function showModal(title, contentHTML) {
+                    aiModalTitle.textContent = title;
+                    aiModalBody.innerHTML = contentHTML; // Use innerHTML to render loader or text
+                    aiAnalysisModal.classList.add('active');
+                }
+
+                function hideModal() {
+                    aiAnalysisModal.classList.remove('active');
+                }
+
+                closeAiAnalysisModalBtn.addEventListener('click', hideModal);
+                aiAnalysisModal.addEventListener('click', function(event) { // Close on overlay click
+                    if (event.target === aiAnalysisModal) {
+                        hideModal();
+                    }
+                });
+
+                // Function to call Gemini API
+                async function callGeminiAPI(prompt) {
+                    showModal("AI 分析中...", '<div class="loader"></div>'); // Show loader in modal
+
+                    const apiKey = ""; // API key will be injected by the Canvas environment
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+                    const payload = {
+                        contents: [{ role: "user", parts: [{ text: prompt }] }]
+                    };
+
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            console.error("Gemini API Error Response:", errorData);
+                            throw new Error(`API request failed with status ${response.status}: ${errorData.error?.message || response.statusText}`);
+                        }
+
+                        const result = await response.json();
+
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            return result.candidates[0].content.parts[0].text;
+                        } else {
+                            console.error("Unexpected Gemini API response structure:", result);
+                            throw new Error("未能从AI获取有效分析结果。");
+                        }
+                    } catch (error) {
+                        console.error("Error calling Gemini API:", error);
+                        return `<p class="text-red-400">AI分析请求失败：${error.message}</p><p>请检查网络连接或稍后再试。</p>`;
+                    }
+                }
+
+                // 1. Strategy Insights Feature
+                document.querySelectorAll('.analyze-strategy-btn').forEach(button => {
+                    button.addEventListener('click', async function() {
+                        const strategyRow = this.closest('.strategy-row');
+                        const strategyName = strategyRow.querySelector('.strategy-name').textContent.trim();
+                        const assetClass = strategyRow.querySelector('.asset-class').textContent.trim();
+                        const riskLevelElement = strategyRow.querySelector('.risk-level span');
+                        const riskLevel = riskLevelElement ? riskLevelElement.textContent.trim() : '未知';
+
+                        const prompt = `请为名为 "${strategyName}" 的量化交易策略进行简要分析。该策略主要交易 "${assetClass}"，风险等级为 "${riskLevel}"。
+分析内容应包括：
+1.  对该策略可能依赖的核心原理进行简要推测性说明 (例如，它可能基于趋势跟踪、均值回归、套利等？)。
+2.  指出该策略在哪些潜在的市场状况或风险因素下可能会表现不佳。
+3.  提供1-2条关于如何优化此策略或进行风险对冲的通用性建议。
+请确保回复简洁、专业，适合在仪表盘中展示，总字数控制在200-300字左右。请使用中文回复。`;
+
+                        const analysisResult = await callGeminiAPI(prompt);
+                        showModal(`"${strategyName}" AI 策略洞察`, `<div class="text-sm">${analysisResult.replace(/\n/g, '<br>')}</div>`);
+                    });
+                });
+
+                // 2. Generate Strategy Idea Feature
+                const generateStrategyIdeaBtn = document.getElementById('generateStrategyIdeaBtn');
+                if (generateStrategyIdeaBtn) {
+                    generateStrategyIdeaBtn.addEventListener('click', async function() {
+                        const prompt = `请基于当前常见的市场环境（例如股票、加密货币、外汇市场），构思一个新的、概念性的量化交易策略思路。
+请包含以下几点：
+1.  策略名称（富有创意）。
+2.  核心逻辑/原理的简要描述。
+3.  目标交易的资产类别。
+4.  预期的风险等级（高、中、低）。
+5.  一两句说明该策略可能的优势。
+请确保回复简洁明了，适合作为初步的策略构想。请使用中文回复。`;
+
+                        const ideaResult = await callGeminiAPI(prompt);
+                        showModal("✨ AI 生成的策略思路", `<div class="text-sm">${ideaResult.replace(/\n/g, '<br>')}</div>`);
+                    });
+                }
+
+            } // End of initializeGeminiFeatures
+
+        });
+    </script>
+</body>
+</html>

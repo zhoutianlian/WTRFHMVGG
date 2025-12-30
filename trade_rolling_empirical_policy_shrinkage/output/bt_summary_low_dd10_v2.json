@@ -1,0 +1,11 @@
+{
+  "n_bars": 76528,
+  "total_return": 0.20290895988743052,
+  "sharpe": 0.6631081540417447,
+  "max_drawdown": -0.08493045827744938,
+  "turnover_sum": 84.696,
+  "avg_trades_per_day": 0.37366771159874607,
+  "final_equity": 1.2029089598874305,
+  "avg_position": 0.08830179803470628,
+  "cost_paid": 0.0338784
+}

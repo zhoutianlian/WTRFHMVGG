@@ -1,0 +1,48 @@
+{
+  "enter_hi_q": 0.95,
+  "enter_lo_q": 0.05,
+  "exit_hi_q": 0.9,
+  "exit_lo_q": 0.1,
+  "state_quantile_overrides": {
+    "default": {
+      "enter_hi_q": 0.95,
+      "exit_hi_q": 0.9,
+      "enter_lo_q": 0.05,
+      "exit_lo_q": 0.1
+    },
+    "1": {
+      "enter_hi_q": 0.95,
+      "exit_hi_q": 0.9,
+      "enter_lo_q": 0.15,
+      "exit_lo_q": 0.2
+    },
+    "5": {
+      "enter_hi_q": 0.85,
+      "exit_hi_q": 0.8,
+      "enter_lo_q": 0.05,
+      "exit_lo_q": 0.1
+    }
+  },
+  "expected_return_col": "mu_mix",
+  "horizon_steps": 3,
+  "kalman_P0": 1.0,
+  "kalman_nu": 5.0,
+  "kalman_q": 0.001,
+  "kalman_r": 1.0,
+  "kalman_x0": null,
+  "mad_min_periods": 144,
+  "mad_window": 144,
+  "merge_gap_points": 2,
+  "min_count_per_state": 200,
+  "min_len_points": 6,
+  "price_col": "price",
+  "state_alignment": "signal",
+  "state_col": "hmm_state",
+  "threshold_lookback_points": 1440,
+  "threshold_mode": "rolling",
+  "threshold_recalibration_points": 144,
+  "time_col": "time",
+  "train_end_time_utc": null,
+  "train_fraction": 0.5,
+  "write_features": true
+}

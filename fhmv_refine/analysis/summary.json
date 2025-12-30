@@ -1,0 +1,78 @@
+{
+  "n_rows": 50881,
+  "start": "2025-01-01 00:00:00+00:00",
+  "end": "2025-12-20 08:00:00+00:00",
+  "freq_min": 10,
+  "horizon_min": 30,
+  "horizon_steps": 3,
+  "cost_bps": 0.0,
+  "unique_statuses": [
+    "AMB",
+    "HPEM",
+    "RC",
+    "RHA",
+    "ST",
+    "VT"
+  ],
+  "status_counts": {
+    "RC": 15705,
+    "RHA": 13338,
+    "HPEM": 10319,
+    "VT": 7899,
+    "AMB": 1814,
+    "ST": 1806
+  },
+  "risk_override_rate": 0.2513511919970126,
+  "pos_mean": 0.387811685311308,
+  "pos_turnover_mean": 0.004562675862419048,
+  "score_mean": 0.07668879631394958,
+  "score_std": 0.433096570511726,
+  "score_min": -0.5762273397823714,
+  "score_max": 0.8710476111724277,
+  "score_p05": -0.5687369510384932,
+  "score_p95": 0.7680897137730451,
+  "ic_pearson_score": 0.002096374691322299,
+  "ic_spearman_score": 0.0004956563260365883,
+  "sharpe_daily_overlapping": 0.4293434937003062,
+  "sharpe_daily_non_overlapping": 0.4014977377976826,
+  "max_drawdown_log_overlapping": -0.4711993982608747,
+  "max_drawdown_log_non_overlapping": -0.16756977448816598,
+  "forward_return_by_status": [
+    {
+      "status": "AMB",
+      "n": 1814,
+      "mean_r_fwd": -3.839757362427921e-05,
+      "mean_pnl_net": -2.3969248530010255e-06
+    },
+    {
+      "status": "HPEM",
+      "n": 10319,
+      "mean_r_fwd": 1.0489489272479425e-05,
+      "mean_pnl_net": 1.770073407383832e-05
+    },
+    {
+      "status": "RC",
+      "n": 15703,
+      "mean_r_fwd": -5.026781418244206e-06,
+      "mean_pnl_net": 4.965270901846365e-06
+    },
+    {
+      "status": "RHA",
+      "n": 13338,
+      "mean_r_fwd": -2.4517092723370305e-05,
+      "mean_pnl_net": -1.0720567692944169e-06
+    },
+    {
+      "status": "ST",
+      "n": 1806,
+      "mean_r_fwd": 6.649874097898586e-05,
+      "mean_pnl_net": -8.013503796323782e-06
+    },
+    {
+      "status": "VT",
+      "n": 7898,
+      "mean_r_fwd": 9.358972921258027e-06,
+      "mean_pnl_net": 6.675122766576763e-06
+    }
+  ]
+}

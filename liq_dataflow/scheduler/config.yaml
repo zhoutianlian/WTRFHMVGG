@@ -1,0 +1,29 @@
+scheduler:
+  timezone: UTC
+  job_store: memory
+  max_instances: 3
+
+tasks:
+  task_trf:
+    interval: 10
+  task2:
+    interval: 10
+
+logging:
+  log_dir: 'data'
+  log_module: 'Scheduler'
+  level: INFO
+  retention: 7          # Keep data for 7 days
+
+notifications:
+  slack:
+    enabled: true
+    webhook_url: "https://hooks.slack.com/services/your/webhook/url"
+  email:
+    enabled: false
+    smtp_server: "smtp.example.com"
+    smtp_port: 587
+    sender: "your_email@example.com"
+    receiver: "receiver_email@example.com"
+    username: "your_email@example.com"
+    password: "your_password"

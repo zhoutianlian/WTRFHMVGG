@@ -1,0 +1,788 @@
+2025-12-19 12:20:52,370 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.90 seconds.
+2025-12-19 12:21:00,296 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.95 seconds.
+2025-12-19 12:21:08,241 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.94 seconds.
+2025-12-19 12:21:16,405 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 12:21:16,622 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 12:21:16,623 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 12:21:21,457 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 12:21:21,457 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 12:21:21,854 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 12:21:21,854 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 12:21:21,854 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 12:21:23,722 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 12:21:25,478 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 12:21:27,327 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 12:21:29,130 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 12:21:31,024 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 12:21:34,197 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:21:34,200 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 12:21:34,813 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:21:34,813 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 12:25:28,682 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:25:28,684 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 12:26:20,823 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:26:20,824 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 12:26:20,824 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 12:26:20,824 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 12:26:21,178 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 12:26:21,331 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 12:26:21,331 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 12:26:21,333 - TrendRiskFactor - INFO - Latest record: 
+time                                                      2025-12-19 03:00:00
+price                                                            86803.912935
+fll_cwt_kf                                                           5.146845
+fsl_cwt_kf                                                           3.471871
+risk_priority_number                                                 0.467392
+lld_cwt_kf_smooth                                                    0.471476
+diff_ls_smooth                                                       1.674705
+diff_ls_cwt_kf                                                       1.674974
+total_ls_cwt_kf                                                       8.74169
+diff_dom_ls_cwt_kf                                                   0.094974
+corr_case                                                               LDSDL
+delta_fll                                                           -0.058289
+delta_fsl                                                           -0.037542
+is_rpn_extreme                                                            0.0
+bin_index                                                                   3
+dominance_rpn                                                               1
+rpn_direction                                                               1
+rpn_speed                                                            0.002175
+bin_mm_direction                                                           -1
+bin_momentum                                                               -5
+bin_turn                                                                    0
+rpn_beta_24                                                          0.000876
+rpn_prev                    [0.46918102532287453, 0.46918102532287453, 0.4...
+diff_beta_long                                                       0.031271
+diff_beta_8                                                          0.031271
+max_variation_diff                                                   0.020747
+thr_diff_pos                                                         2.167985
+thr_diff_neg                                                        -0.819083
+thr_diff_pos_base                                                    0.875719
+thr_diff_neg_base                                                   -0.279844
+dominance                                                                   0
+dominance_duration                                                         22
+dominance_last                                                             -1
+dominance_time                                                              0
+dominance_duration_total                                                  191
+fll_rolling_high                                                     6.738677
+fsl_rolling_high                                                     5.650886
+thr_diff_var                                                         2.987068
+diff_beta_short                                                     -0.005238
+diff_beta_24                                                        -0.027228
+diff_drawdown                                                        0.020747
+diff_var_prev                                                         0.03853
+thr_beta_l_pos                                                       0.030555
+thr_beta_l_neg                                                      -0.018372
+inflection_diff_beta                                                       -1
+dominance_past                                                            0.0
+hit_ceiling_bottom                                                          0
+reverse_ceiling_bottom                                                      0
+dominance_prev                                                            0.0
+dominance_class                                                    Congestion
+is_keep                                                                     0
+is_strengthen                                                             0.0
+signal_l1                                                                   0
+signal_l2                                                                   0
+signal_l3                                                                   0
+signal_class                                                       Congestion
+Name: 42053, dtype: object.
+2025-12-19 12:26:26,318 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 12:26:26,318 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 12:26:39,091 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 12:26:39,092 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 12:26:39,092 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 12:26:39,100 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 12:26:39,326 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 12:26:39,326 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 12:26:44,214 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 12:26:44,215 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 12:26:44,600 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 12:26:44,600 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 12:26:44,600 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 12:26:46,457 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 12:26:48,316 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 12:26:50,156 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 12:26:52,018 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 12:26:53,910 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 12:26:57,073 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:26:57,077 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 12:26:57,474 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:26:57,474 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 12:30:53,476 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:30:53,477 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 12:31:51,829 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 12:31:51,830 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 12:31:51,830 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 12:31:51,830 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 12:31:52,191 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 12:31:52,345 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 12:31:52,346 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 12:31:52,348 - TrendRiskFactor - INFO - Latest record: 
+time                                                      2025-12-19 03:00:00
+price                                                            86803.912935
+fll_cwt_kf                                                           5.146845
+fsl_cwt_kf                                                           3.471871
+risk_priority_number                                                 0.467392
+lld_cwt_kf_smooth                                                    0.471476
+diff_ls_smooth                                                       1.674705
+diff_ls_cwt_kf                                                       1.674974
+total_ls_cwt_kf                                                       8.74169
+diff_dom_ls_cwt_kf                                                   0.094974
+corr_case                                                               LDSDL
+delta_fll                                                           -0.058289
+delta_fsl                                                           -0.037542
+is_rpn_extreme                                                            0.0
+bin_index                                                                   3
+dominance_rpn                                                               1
+rpn_direction                                                               1
+rpn_speed                                                            0.002175
+bin_mm_direction                                                           -1
+bin_momentum                                                               -5
+bin_turn                                                                    0
+rpn_beta_24                                                          0.000876
+rpn_prev                    [0.46918102532287453, 0.46918102532287453, 0.4...
+diff_beta_long                                                       0.031271
+diff_beta_8                                                          0.031271
+max_variation_diff                                                   0.020747
+thr_diff_pos                                                         2.167985
+thr_diff_neg                                                        -0.819083
+thr_diff_pos_base                                                    0.875719
+thr_diff_neg_base                                                   -0.279844
+dominance                                                                   0
+dominance_duration                                                         22
+dominance_last                                                             -1
+dominance_time                                                              0
+dominance_duration_total                                                  191
+fll_rolling_high                                                     6.738677
+fsl_rolling_high                                                     5.650886
+thr_diff_var                                                         2.987068
+diff_beta_short                                                     -0.005238
+diff_beta_24                                                        -0.027228
+diff_drawdown                                                        0.020747
+diff_var_prev                                                         0.03853
+thr_beta_l_pos                                                       0.030555
+thr_beta_l_neg                                                      -0.018372
+inflection_diff_beta                                                       -1
+dominance_past                                                            0.0
+hit_ceiling_bottom                                                          0
+reverse_ceiling_bottom                                                      0
+dominance_prev                                                            0.0
+dominance_class                                                    Congestion
+is_keep                                                                     0
+is_strengthen                                                             0.0
+signal_l1                                                                   0
+signal_l2                                                                   0
+signal_l3                                                                   0
+signal_class                                                       Congestion
+Name: 42053, dtype: object.
+2025-12-19 12:31:54,908 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 12:31:54,908 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 12:32:11,521 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 12:32:11,522 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 12:32:11,523 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 18:43:36,540 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.90 seconds.
+2025-12-19 18:43:44,874 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.94 seconds.
+2025-12-19 18:43:52,945 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.95 seconds.
+2025-12-19 18:44:01,354 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 18:44:01,566 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 18:44:01,566 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 18:44:16,363 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 18:44:16,363 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 18:44:16,743 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 18:44:16,743 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 18:44:16,743 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 18:44:18,493 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 18:44:20,216 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 18:44:21,959 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 18:44:23,693 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 18:44:25,508 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 18:44:28,525 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:44:28,527 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 18:44:29,124 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:44:29,124 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 18:48:19,829 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:48:19,830 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 18:49:11,501 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:49:11,502 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 18:49:11,502 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 18:49:11,502 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 18:49:11,855 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 18:49:12,010 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 18:49:12,011 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 18:49:12,013 - TrendRiskFactor - INFO - Latest record: 
+time                                             2025-12-19 09:00:00
+price                                                   88074.205704
+fll_cwt_kf                                                  5.165195
+fsl_cwt_kf                                                  4.249117
+risk_priority_number                                         0.46697
+lld_cwt_kf_smooth                                           0.471265
+diff_ls_smooth                                              1.501571
+diff_ls_cwt_kf                                              0.916078
+total_ls_cwt_kf                                             9.520157
+diff_dom_ls_cwt_kf                                          0.072129
+corr_case                                                      LDSUL
+delta_fll                                                  -0.023321
+delta_fsl                                                   0.250229
+is_rpn_extreme                                                   0.0
+bin_index                                                          3
+dominance_rpn                                                      0
+rpn_direction                                                     -1
+rpn_speed                                                   0.002055
+bin_mm_direction                                                  -1
+bin_momentum                                                      -5
+bin_turn                                                           1
+rpn_beta_24                                                 0.000343
+rpn_prev                    [0.4697817676635618, 0.4697817676635618]
+diff_beta_long                                               -0.1008
+diff_beta_8                                                  -0.1008
+max_variation_diff                                          0.558946
+thr_diff_pos                                                2.161737
+thr_diff_neg                                               -0.819083
+thr_diff_pos_base                                           0.875719
+thr_diff_neg_base                                          -0.279844
+dominance                                                          0
+dominance_duration                                                28
+dominance_last                                                    -1
+dominance_time                                                     0
+dominance_duration_total                                         197
+fll_rolling_high                                            6.738677
+fsl_rolling_high                                            5.650886
+thr_diff_var                                                 2.98082
+diff_beta_short                                            -0.279473
+diff_beta_24                                               -0.017447
+diff_drawdown                                               0.644525
+diff_var_prev                                                0.03853
+thr_beta_l_pos                                              0.030552
+thr_beta_l_neg                                             -0.018381
+inflection_diff_beta                                               0
+dominance_past                                                   0.0
+hit_ceiling_bottom                                                 0
+reverse_ceiling_bottom                                             0
+dominance_prev                                                   0.0
+dominance_class                                           Congestion
+is_keep                                                            0
+is_strengthen                                                    0.0
+signal_l1                                                          0
+signal_l2                                                          0
+signal_l3                                                          0
+signal_class                                              Congestion
+Name: 42059, dtype: object.
+2025-12-19 18:49:16,941 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 18:49:16,942 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 18:49:29,679 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 18:49:29,679 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 18:49:29,680 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 18:49:29,687 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 18:49:29,909 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 18:49:29,909 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 18:49:35,769 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 18:49:35,770 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 18:49:36,156 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 18:49:36,156 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 18:49:36,156 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 18:49:38,006 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 18:49:39,850 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 18:49:41,705 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 18:49:43,558 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 18:49:45,511 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 18:49:48,675 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:49:48,678 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 18:49:49,079 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:49:49,079 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 18:53:45,392 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:53:45,394 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 18:54:42,627 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 18:54:42,627 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 18:54:42,627 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 18:54:42,627 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 18:54:42,994 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 18:54:43,148 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 18:54:43,148 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 18:54:43,150 - TrendRiskFactor - INFO - Latest record: 
+time                                             2025-12-19 09:00:00
+price                                                   88074.205704
+fll_cwt_kf                                                  5.165195
+fsl_cwt_kf                                                  4.249117
+risk_priority_number                                         0.46697
+lld_cwt_kf_smooth                                           0.471265
+diff_ls_smooth                                              1.501571
+diff_ls_cwt_kf                                              0.916078
+total_ls_cwt_kf                                             9.520157
+diff_dom_ls_cwt_kf                                          0.072129
+corr_case                                                      LDSUL
+delta_fll                                                  -0.023321
+delta_fsl                                                   0.250229
+is_rpn_extreme                                                   0.0
+bin_index                                                          3
+dominance_rpn                                                      0
+rpn_direction                                                     -1
+rpn_speed                                                   0.002055
+bin_mm_direction                                                  -1
+bin_momentum                                                      -5
+bin_turn                                                           1
+rpn_beta_24                                                 0.000343
+rpn_prev                    [0.4697817676635618, 0.4697817676635618]
+diff_beta_long                                               -0.1008
+diff_beta_8                                                  -0.1008
+max_variation_diff                                          0.558946
+thr_diff_pos                                                2.161737
+thr_diff_neg                                               -0.819083
+thr_diff_pos_base                                           0.875719
+thr_diff_neg_base                                          -0.279844
+dominance                                                          0
+dominance_duration                                                28
+dominance_last                                                    -1
+dominance_time                                                     0
+dominance_duration_total                                         197
+fll_rolling_high                                            6.738677
+fsl_rolling_high                                            5.650886
+thr_diff_var                                                 2.98082
+diff_beta_short                                            -0.279473
+diff_beta_24                                               -0.017447
+diff_drawdown                                               0.644525
+diff_var_prev                                                0.03853
+thr_beta_l_pos                                              0.030552
+thr_beta_l_neg                                             -0.018381
+inflection_diff_beta                                               0
+dominance_past                                                   0.0
+hit_ceiling_bottom                                                 0
+reverse_ceiling_bottom                                             0
+dominance_prev                                                   0.0
+dominance_class                                           Congestion
+is_keep                                                            0
+is_strengthen                                                    0.0
+signal_l1                                                          0
+signal_l2                                                          0
+signal_l3                                                          0
+signal_class                                              Congestion
+Name: 42059, dtype: object.
+2025-12-19 18:54:45,802 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 18:54:45,802 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 18:55:02,576 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 18:55:02,577 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 18:55:02,579 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 21:09:21,961 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.89 seconds.
+2025-12-19 21:09:30,120 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.93 seconds.
+2025-12-19 21:09:38,031 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.93 seconds.
+2025-12-19 21:09:46,437 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 21:09:46,640 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 21:09:46,640 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 21:09:51,600 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 21:09:51,601 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 21:09:51,992 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 21:09:51,992 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 21:09:51,992 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 21:09:53,833 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 21:09:55,676 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 21:09:57,438 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 21:09:59,170 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 21:10:01,017 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 21:10:04,137 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:10:04,139 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 21:10:04,823 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:10:04,823 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 21:13:54,953 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:13:54,954 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 21:14:49,555 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:14:49,556 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 21:14:49,556 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 21:14:49,556 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 21:14:49,919 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 21:14:50,074 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 21:14:50,075 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 21:14:50,077 - TrendRiskFactor - INFO - Latest record: 
+time                                                      2025-12-19 12:00:00
+price                                                              87922.9715
+fll_cwt_kf                                                           4.995082
+fsl_cwt_kf                                                           4.815914
+risk_priority_number                                                 0.456918
+lld_cwt_kf_smooth                                                    0.467049
+diff_ls_smooth                                                       1.154837
+diff_ls_cwt_kf                                                       0.179168
+total_ls_cwt_kf                                                      9.909194
+diff_dom_ls_cwt_kf                                                   0.042167
+corr_case                                                               LDSUL
+delta_fll                                                           -0.061854
+delta_fsl                                                            0.163327
+is_rpn_extreme                                                            0.0
+bin_index                                                                   3
+dominance_rpn                                                               0
+rpn_direction                                                              -1
+rpn_speed                                                            0.002607
+bin_mm_direction                                                           -1
+bin_momentum                                                               -5
+bin_turn                                                                    1
+rpn_beta_24                                                         -0.002533
+rpn_prev                    [0.4669700708502836, 0.4669700708502836, 0.464...
+diff_beta_long                                                       -0.22044
+diff_beta_8                                                          -0.22044
+max_variation_diff                                                   1.295856
+thr_diff_pos                                                          2.16038
+thr_diff_neg                                                        -0.819083
+thr_diff_pos_base                                                    0.874446
+thr_diff_neg_base                                                   -0.279844
+dominance                                                                   0
+dominance_duration                                                         31
+dominance_last                                                             -1
+dominance_time                                                              0
+dominance_duration_total                                                  200
+fll_rolling_high                                                     6.738677
+fsl_rolling_high                                                     5.650886
+thr_diff_var                                                         2.979463
+diff_beta_short                                                     -0.239454
+diff_beta_24                                                          -0.0414
+diff_drawdown                                                         0.73691
+diff_var_prev                                                         0.03853
+thr_beta_l_pos                                                       0.030549
+thr_beta_l_neg                                                      -0.018413
+inflection_diff_beta                                                        0
+dominance_past                                                            0.0
+hit_ceiling_bottom                                                          0
+reverse_ceiling_bottom                                                      0
+dominance_prev                                                            0.0
+dominance_class                                                    Congestion
+is_keep                                                                     0
+is_strengthen                                                             0.0
+signal_l1                                                                   0
+signal_l2                                                                   0
+signal_l3                                                                   0
+signal_class                                                       Congestion
+Name: 42062, dtype: object.
+2025-12-19 21:14:52,786 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 21:14:52,786 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 21:15:05,684 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 21:15:05,685 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 21:15:05,685 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 21:15:05,694 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 21:15:05,912 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 21:15:05,912 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 21:15:12,253 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 21:15:12,254 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 21:15:12,645 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 21:15:12,646 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 21:15:12,646 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 21:15:14,483 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 21:15:16,335 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 21:15:18,160 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 21:15:19,998 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 21:15:21,894 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 21:15:25,026 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:15:25,029 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 21:15:25,457 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:15:25,457 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 21:19:19,262 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:19:19,265 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 21:20:17,045 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 21:20:17,045 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 21:20:17,045 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 21:20:17,045 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 21:20:17,394 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 21:20:17,550 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 21:20:17,550 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 21:20:17,555 - TrendRiskFactor - INFO - Latest record: 
+time                                                      2025-12-19 12:00:00
+price                                                              87922.9715
+fll_cwt_kf                                                           4.995082
+fsl_cwt_kf                                                           4.815914
+risk_priority_number                                                 0.456918
+lld_cwt_kf_smooth                                                    0.467049
+diff_ls_smooth                                                       1.154837
+diff_ls_cwt_kf                                                       0.179168
+total_ls_cwt_kf                                                      9.909194
+diff_dom_ls_cwt_kf                                                   0.042167
+corr_case                                                               LDSUL
+delta_fll                                                           -0.061854
+delta_fsl                                                            0.163327
+is_rpn_extreme                                                            0.0
+bin_index                                                                   3
+dominance_rpn                                                               0
+rpn_direction                                                              -1
+rpn_speed                                                            0.002607
+bin_mm_direction                                                           -1
+bin_momentum                                                               -5
+bin_turn                                                                    1
+rpn_beta_24                                                         -0.002533
+rpn_prev                    [0.4669700708502836, 0.4669700708502836, 0.464...
+diff_beta_long                                                       -0.22044
+diff_beta_8                                                          -0.22044
+max_variation_diff                                                   1.295856
+thr_diff_pos                                                          2.16038
+thr_diff_neg                                                        -0.819083
+thr_diff_pos_base                                                    0.874446
+thr_diff_neg_base                                                   -0.279844
+dominance                                                                   0
+dominance_duration                                                         31
+dominance_last                                                             -1
+dominance_time                                                              0
+dominance_duration_total                                                  200
+fll_rolling_high                                                     6.738677
+fsl_rolling_high                                                     5.650886
+thr_diff_var                                                         2.979463
+diff_beta_short                                                     -0.239454
+diff_beta_24                                                          -0.0414
+diff_drawdown                                                         0.73691
+diff_var_prev                                                         0.03853
+thr_beta_l_pos                                                       0.030549
+thr_beta_l_neg                                                      -0.018413
+inflection_diff_beta                                                        0
+dominance_past                                                            0.0
+hit_ceiling_bottom                                                          0
+reverse_ceiling_bottom                                                      0
+dominance_prev                                                            0.0
+dominance_class                                                    Congestion
+is_keep                                                                     0
+is_strengthen                                                             0.0
+signal_l1                                                                   0
+signal_l2                                                                   0
+signal_l3                                                                   0
+signal_class                                                       Congestion
+Name: 42062, dtype: object.
+2025-12-19 21:20:20,165 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 21:20:20,165 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 21:20:36,766 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 21:20:36,766 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 21:20:36,770 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 23:01:07,988 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.90 seconds.
+2025-12-19 23:01:15,904 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.94 seconds.
+2025-12-19 23:01:24,274 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.94 seconds.
+2025-12-19 23:01:32,497 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 23:01:32,703 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 23:01:32,703 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 23:01:41,484 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 23:01:41,485 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 23:01:41,863 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 23:01:41,864 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 23:01:41,864 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 23:01:43,617 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 23:01:45,352 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 23:01:47,111 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 23:01:48,879 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 23:01:50,677 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 23:01:53,685 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:01:53,687 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 23:01:54,334 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:01:54,334 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 23:05:41,812 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:05:41,814 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 23:06:36,091 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:06:36,092 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 23:06:36,092 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 23:06:36,092 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 23:06:36,453 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 23:06:36,608 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 23:06:36,609 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 23:06:36,610 - TrendRiskFactor - INFO - Latest record: 
+time                                                      2025-12-19 13:00:00
+price                                                            87987.043569
+fll_cwt_kf                                                           4.926419
+fsl_cwt_kf                                                           4.879924
+risk_priority_number                                                 0.454143
+lld_cwt_kf_smooth                                                    0.465063
+diff_ls_smooth                                                       1.024444
+diff_ls_cwt_kf                                                       0.046495
+total_ls_cwt_kf                                                      9.902116
+diff_dom_ls_cwt_kf                                                   0.033487
+corr_case                                                               LDSUL
+delta_fll                                                           -0.068663
+delta_fsl                                                             0.06401
+is_rpn_extreme                                                            0.0
+bin_index                                                                   3
+dominance_rpn                                                               1
+rpn_direction                                                              -1
+rpn_speed                                                            0.002403
+bin_mm_direction                                                           -1
+bin_momentum                                                               -5
+bin_turn                                                                    1
+rpn_beta_24                                                         -0.003021
+rpn_prev                    [0.4669700708502836, 0.4669700708502836, 0.464...
+diff_beta_long                                                      -0.234427
+diff_beta_8                                                         -0.234427
+max_variation_diff                                                   1.428529
+thr_diff_pos                                                         2.159827
+thr_diff_neg                                                        -0.819083
+thr_diff_pos_base                                                    0.873966
+thr_diff_neg_base                                                   -0.279844
+dominance                                                                   0
+dominance_duration                                                         32
+dominance_last                                                             -1
+dominance_time                                                              0
+dominance_duration_total                                                  201
+fll_rolling_high                                                     6.738677
+fsl_rolling_high                                                     5.650886
+thr_diff_var                                                          2.97891
+diff_beta_short                                                     -0.178927
+diff_beta_24                                                        -0.051232
+diff_drawdown                                                         0.61158
+diff_var_prev                                                         0.03853
+thr_beta_l_pos                                                       0.030545
+thr_beta_l_neg                                                      -0.018413
+inflection_diff_beta                                                        0
+dominance_past                                                            0.0
+hit_ceiling_bottom                                                          0
+reverse_ceiling_bottom                                                      0
+dominance_prev                                                            0.0
+dominance_class                                                    Congestion
+is_keep                                                                     0
+is_strengthen                                                             0.0
+signal_l1                                                                   0
+signal_l2                                                                   0
+signal_l3                                                                   0
+signal_class                                                       Congestion
+Name: 42063, dtype: object.
+2025-12-19 23:06:39,280 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 23:06:39,280 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 23:06:51,985 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 23:06:51,986 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 23:06:51,986 - TrendRiskFactor - INFO - Strategy execution completed.
+2025-12-19 23:06:51,994 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new
+2025-12-19 23:06:52,204 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-19 23:06:52,204 - TrendRiskFactor - INFO - Downloading data
+2025-12-19 23:07:00,569 - TrendRiskFactor - INFO - Finish Loading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/raw
+2025-12-19 23:07:00,570 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-19 23:07:00,959 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/clean
+2025-12-19 23:07:00,959 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 23:07:00,959 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-19 23:07:02,828 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-19 23:07:04,694 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-19 23:07:06,553 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 23:07:08,480 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 23:07:10,385 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-19 23:07:13,555 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:07:13,558 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-19 23:07:13,966 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:07:13,966 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-19 23:11:06,355 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:11:06,357 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-19 23:12:03,300 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/features
+2025-12-19 23:12:03,301 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-19 23:12:03,301 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-19 23:12:03,301 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-19 23:12:03,650 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-19 23:12:03,803 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-19 23:12:03,804 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-19 23:12:03,806 - TrendRiskFactor - INFO - Latest record: 
+time                                                      2025-12-19 13:00:00
+price                                                            87987.043569
+fll_cwt_kf                                                           4.926419
+fsl_cwt_kf                                                           4.879924
+risk_priority_number                                                 0.454143
+lld_cwt_kf_smooth                                                    0.465063
+diff_ls_smooth                                                       1.024444
+diff_ls_cwt_kf                                                       0.046495
+total_ls_cwt_kf                                                      9.902116
+diff_dom_ls_cwt_kf                                                   0.033487
+corr_case                                                               LDSUL
+delta_fll                                                           -0.068663
+delta_fsl                                                             0.06401
+is_rpn_extreme                                                            0.0
+bin_index                                                                   3
+dominance_rpn                                                               1
+rpn_direction                                                              -1
+rpn_speed                                                            0.002403
+bin_mm_direction                                                           -1
+bin_momentum                                                               -5
+bin_turn                                                                    1
+rpn_beta_24                                                         -0.003021
+rpn_prev                    [0.4669700708502836, 0.4669700708502836, 0.464...
+diff_beta_long                                                      -0.234427
+diff_beta_8                                                         -0.234427
+max_variation_diff                                                   1.428529
+thr_diff_pos                                                         2.159827
+thr_diff_neg                                                        -0.819083
+thr_diff_pos_base                                                    0.873966
+thr_diff_neg_base                                                   -0.279844
+dominance                                                                   0
+dominance_duration                                                         32
+dominance_last                                                             -1
+dominance_time                                                              0
+dominance_duration_total                                                  201
+fll_rolling_high                                                     6.738677
+fsl_rolling_high                                                     5.650886
+thr_diff_var                                                          2.97891
+diff_beta_short                                                     -0.178927
+diff_beta_24                                                        -0.051232
+diff_drawdown                                                         0.61158
+diff_var_prev                                                         0.03853
+thr_beta_l_pos                                                       0.030545
+thr_beta_l_neg                                                      -0.018413
+inflection_diff_beta                                                        0
+dominance_past                                                            0.0
+hit_ceiling_bottom                                                          0
+reverse_ceiling_bottom                                                      0
+dominance_prev                                                            0.0
+dominance_class                                                    Congestion
+is_keep                                                                     0
+is_strengthen                                                             0.0
+signal_l1                                                                   0
+signal_l2                                                                   0
+signal_l3                                                                   0
+signal_class                                                       Congestion
+Name: 42063, dtype: object.
+2025-12-19 23:12:06,327 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/signal
+2025-12-19 23:12:06,327 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-19 23:12:22,618 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRCryptoQuant/data/trf_new/release
+2025-12-19 23:12:22,619 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-19 23:12:22,620 - TrendRiskFactor - INFO - Strategy execution completed.

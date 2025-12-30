@@ -1,0 +1,17 @@
+# strategies/strategy1/core_config.yaml
+model:
+  model_name: 'Trend Risk Factor Model'
+
+data:
+  path_raw: 'raw'
+  path_clean: 'clean'
+  path_features: 'features'
+  path_signal: 'signal'
+  path_release: 'release'
+
+logging:
+  log_dir: 'data'
+  log_module: 'TrendRiskFactor'
+  level: INFO
+  retention: 7          # Keep data for 7 days
+

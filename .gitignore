@@ -1,0 +1,6 @@
+# Large local artifacts (kept out of GitHub)
+fhmv_refine/feature/train_features.parquet
+fhmv_refine/input/period_records.csv
+liq_exp_moe/predictions/moe_exp.csv
+fhmv_refine.zip
+liq_exp_diff/output/period_records_full.csv

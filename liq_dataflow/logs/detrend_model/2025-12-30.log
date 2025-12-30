@@ -1,0 +1,104 @@
+2025-12-30 12:25:19,796 - TrendRiskFactor - INFO - Data directories prepared at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data
+2025-12-30 12:25:20,203 - TrendRiskFactor - INFO - Starting strategy.
+2025-12-30 12:25:20,203 - TrendRiskFactor - INFO - Downloading data
+2025-12-30 12:25:37,384 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.91 seconds.
+2025-12-30 12:25:45,608 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.94 seconds.
+2025-12-30 12:25:53,672 - TrendRiskFactor - INFO - Rate limiting: sleeping for 5.94 seconds.
+2025-12-30 12:26:01,798 - TrendRiskFactor - INFO - Last valid time returned by Glassnode for price was: 2025-12-30 03:00:00 UTC (lag=1.4h)
+2025-12-30 12:26:01,799 - TrendRiskFactor - INFO - Last valid time returned by Glassnode for futures_long_liquidations was: 2025-12-30 03:00:00 UTC (lag=1.4h)
+2025-12-30 12:26:01,799 - TrendRiskFactor - INFO - Last valid time returned by Glassnode for futures_short_liquidations was: 2025-12-30 03:00:00 UTC (lag=1.4h)
+2025-12-30 12:26:01,799 - TrendRiskFactor - INFO - Last valid time returned by Glassnode for long_liquidations_dominance was: 2025-12-30 03:00:00 UTC (lag=1.4h)
+2025-12-30 12:26:02,050 - TrendRiskFactor - INFO - Finish Downloading. 
+Raw data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/raw
+2025-12-30 12:26:02,051 - TrendRiskFactor - INFO - Preprocessing data
+2025-12-30 12:26:02,808 - TrendRiskFactor - INFO - Finish Preprocessing. 
+Clean data stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/clean
+2025-12-30 12:26:02,808 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-30 12:26:02,808 - TrendRiskFactor - INFO - Detrend long_liquidations_dominance.
+2025-12-30 12:26:06,730 - TrendRiskFactor - INFO - Detrend futures_long_liquidations.
+2025-12-30 12:26:10,677 - TrendRiskFactor - INFO - Detrend futures_short_liquidations.
+2025-12-30 12:26:14,312 - TrendRiskFactor - INFO - Detrend diff of futures_long_liquidations and futures_short_liquidations.
+2025-12-30 12:26:18,556 - TrendRiskFactor - INFO - Detrend total of futures_long_liquidations and futures_short_liquidations.
+2025-12-30 12:26:22,806 - TrendRiskFactor - INFO - Detrend diff dominance of futures_long_liquidations and futures_short_liquidations.
+2025-12-30 12:26:29,176 - TrendRiskFactor - INFO - Finish feature engineering RPN. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/features
+2025-12-30 12:26:29,178 - TrendRiskFactor - INFO - Performing feature engineering.
+2025-12-30 12:26:30,869 - TrendRiskFactor - INFO - Finish feature engineering Bins. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/features
+2025-12-30 12:26:30,869 - TrendRiskFactor - INFO - Performing feature engineering - Dominance
+2025-12-30 12:34:11,888 - TrendRiskFactor - INFO - Finish feature engineering MDS. 
+Feature engineered results stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/features
+2025-12-30 12:34:11,889 - TrendRiskFactor - INFO - Performing feature enhance.
+2025-12-30 12:34:23,947 - TrendRiskFactor - INFO - Finish feature enhance. 
+Pics stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/features
+2025-12-30 12:34:23,947 - TrendRiskFactor - INFO - Start sending feature enhance pics to client.
+2025-12-30 12:34:23,947 - TrendRiskFactor - INFO - Finish sending feature enhance pics to client.
+2025-12-30 12:34:23,947 - TrendRiskFactor - INFO - Performing generating signals.
+2025-12-30 12:34:24,770 - TrendRiskFactor - INFO - Performing classifying signals.
+2025-12-30 12:34:25,060 - TrendRiskFactor - INFO - Finish generating signals.
+2025-12-30 12:34:25,062 - TrendRiskFactor - INFO - Performing saving records.
+2025-12-30 12:34:25,064 - TrendRiskFactor - INFO - Latest record: 
+time                                             2025-12-30 03:00:00
+price                                                   87266.881607
+fll_cwt_kf                                                  2.494643
+fsl_cwt_kf                                                  1.752229
+risk_priority_number                                        0.412429
+lld_cwt_kf_smooth                                           0.381448
+diff_ls_smooth                                              0.645415
+diff_ls_cwt_kf                                              0.742414
+total_ls_cwt_kf                                             4.247039
+diff_dom_ls_cwt_kf                                          0.166535
+corr_case                                                      LUSDL
+delta_fll                                                   0.020757
+delta_fsl                                                  -0.022267
+is_rpn_extreme                                                   0.0
+bin_index                                                          2
+dominance_rpn                                                      0
+rpn_direction                                                      1
+rpn_speed                                                   0.004235
+bin_mm_direction                                                   1
+bin_momentum                                                       2
+bin_turn                                                           0
+rpn_beta_24                                                 0.007039
+rpn_prev                    [0.4054620475704184, 0.4054620475704184]
+diff_beta_long                                              0.040831
+diff_beta_8                                                 0.040831
+max_variation_diff                                          0.052992
+thr_diff_pos                                                2.078028
+thr_diff_neg                                               -0.897872
+thr_diff_pos_base                                           0.807712
+thr_diff_neg_base                                          -0.331645
+dominance                                                          0
+dominance_duration                                               124
+dominance_last                                                    -1
+dominance_time                                                     0
+dominance_duration_total                                         137
+fll_rolling_high                                             6.65787
+fsl_rolling_high                                            5.625162
+thr_diff_var                                                  2.9759
+diff_beta_short                                             0.026496
+diff_beta_24                                               -0.000613
+diff_drawdown                                               0.084306
+diff_var_prev                                               0.035643
+thr_beta_l_pos                                              0.029839
+thr_beta_l_neg                                             -0.018518
+inflection_diff_beta                                               0
+dominance_past                                                   0.0
+hit_ceiling_bottom                                                 0
+reverse_ceiling_bottom                                             0
+dominance_prev                                                   0.0
+dominance_class                                           Congestion
+is_keep                                                            0
+is_strengthen                                                    0.0
+signal_l1                                                          0
+signal_l2                                                          0
+signal_l3                                                          0
+signal_class                                              Congestion
+Name: 42317, dtype: object.
+2025-12-30 12:34:30,773 - TrendRiskFactor - INFO - Finish generating signals. 
+Signals stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/signal
+2025-12-30 12:34:30,773 - TrendRiskFactor - INFO - Updating signal information tobe released externally.
+2025-12-30 12:36:18,954 - TrendRiskFactor - INFO - Finish updating desc and plot. 
+Information pending release stored at: /Users/zhoutianlian/Documents/MyGitHub/WTRCodeHub/WTRQuantAgent/liq_dataflow/data/release
+2025-12-30 12:36:18,954 - TrendRiskFactor - INFO - Finish release information to client.
+2025-12-30 12:36:18,957 - TrendRiskFactor - INFO - Strategy execution completed.

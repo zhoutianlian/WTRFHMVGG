@@ -1,0 +1,50 @@
+{
+  "paths": {
+    "features_rpn": "liq_dataflow/data/features/features_rpn.csv",
+    "price_10m": "liq_dataflow/data/raw/BTC_price_10m.csv",
+    "merged_output": "liq_pressure_hmm/input/BTC_price_lld_10m.csv",
+    "bundle_output": "liq_pressure_hmm/model/liq_hmm_bundle.joblib",
+    "states_output": "liq_pressure_hmm/output/hmm_state.csv",
+    "vis_output": "liq_pressure_hmm/output/hmm_price_states.html"
+  },
+  "feature_config": {
+    "timestamp_col": "time",
+    "col_L": "fll_cwt_kf",
+    "col_S": "fsl_cwt_kf",
+    "col_rpn": "risk_priority_number",
+    "col_diff": "diff_ls_cwt_kf",
+    "lookback": "365D",
+    "min_obs": 26280,
+    "clip": 0.0001
+  },
+  "hmm_config": {
+    "n_states": 5,
+    "covariance_type": "diag",
+    "n_iter": 300,
+    "tol": 0.001,
+    "p_stay": 0.999,
+    "transmat_diag_conc": 50.0,
+    "transmat_offdiag_conc": 1.0,
+    "n_restarts": 10,
+    "random_state_base": 0,
+    "verbose_em": false,
+    "min_covar": 1e-06
+  },
+  "inference_config": {
+    "mode": "filtered",
+    "allow_future": false,
+    "decision": "debounce",
+    "confirm_bars": 6,
+    "switch_prob": 0.65,
+    "min_duration_bars": 0,
+    "one_based_states": true
+  },
+  "train": {
+    "val_fraction": 0.2,
+    "relabel_neutral_eps": 0.0
+  },
+  "visualization": {
+    "tail_days": 90
+  }
+}
+

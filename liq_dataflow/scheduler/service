@@ -1,0 +1,26 @@
+#Create a systemd service file (/etc/systemd/system/wtr_cryptoquant_scheduler.service):
+
+
+
+[Unit]
+Description=WTRCryptoQuant Python Scheduler
+After=network.target
+
+[Service]
+ExecStart=/home/zhoutianlian/CodeHub/WTRCryptoQuant/venv/bin/python /home/zhoutianlian/CodeHub/WTRCryptoQuant/run_scheduler.py
+WorkingDirectory=/home/zhoutianlian/CodeHub/WTRCryptoQuant
+Restart=always
+User=zhoutianlian
+
+Group=zhoutianlian
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
+sudo systemctl daemon-reload
+sudo systemctl enable wtr_cryptoquant_scheduler
+sudo systemctl start wtr_cryptoquant_scheduler
+
+pip list --format=freeze > requirements.txt

@@ -1,0 +1,10 @@
+[project]
+name = "btc-diff"
+version = "0.2.0"
+description = "BTC forecast error extreme period detection (causal, heavy-tail Kalman, state-conditional)"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy>=1.24", "plotly>=5.20"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["btc_diff*"]

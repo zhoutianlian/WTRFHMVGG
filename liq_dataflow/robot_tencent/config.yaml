@@ -1,0 +1,9 @@
+robot:
+  internal_url: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=28a0db8a-bd9c-4949-a3a7-1e5acef599c6'
+  external_url: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=246164f3-89a5-4369-8644-d737adb17920'
+
+logging:
+  log_dir: 'data'
+  log_module: 'RobotTencent'
+  level: INFO
+  retention: 7          # Keep data for 7 days

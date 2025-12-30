@@ -1,0 +1,10 @@
+公网ip：124.220.206.95
+用户名：root
+
+使用OrcaTerm https://orcaterm.cloud.tencent.com/terminal
+点击 新建连接 --> 新建连接 -->其他服务器 --->选择密钥登陆--->保存运行
+
+
+登陆之后转到 lighthouse 用户
+输入：
+su - lighthouse

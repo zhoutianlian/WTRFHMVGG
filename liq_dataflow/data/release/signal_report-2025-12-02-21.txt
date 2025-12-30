@@ -1,0 +1,12 @@
+Trend Risk Factor Model
+
+Report Generated at:
+  2025-12-02 21:00:00
+  Signal L1: -1
+
+  Signal L2: 0
+
+  Signal L3: 0
+
+  Price: 87858.54
+
